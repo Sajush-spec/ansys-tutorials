@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ANSYS Workbench tutorials — project workflows, system coupling, parameter manager, and coupled thermal-structural analysis." />
+  <meta property="og:title" content="ANSYS Workbench Tutorials | ANSYS Tutorials" />
+  <meta property="og:type" content="website" />
+  <title>ANSYS Workbench | ANSYS Tutorials</title>
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<!-- ── Navbar ─────────────────────────────────────────────── -->
+<header>
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="../index.html" class="nav-brand" aria-label="ANSYS Tutorials home">
+        <div class="nav-brand-logo" aria-hidden="true">AN</div>
+        <span class="nav-brand-name"><span>ANSYS</span> Tutorials</span>
+      </a>
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="getting-started.html">Getting Started</a></li>
+        <li><a href="mechanical.html">Mechanical</a></li>
+        <li><a href="fluent.html">Fluent</a></li>
+        <li><a href="hfss.html">HFSS</a></li>
+        <li><a href="workbench.html">Workbench</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch to dark mode" title="Toggle dark mode">🌙</button>
+        <button id="nav-hamburger" class="btn-hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- ── Page Hero ──────────────────────────────────────────── -->
+<div class="page-hero">
+  <div class="page-hero-content">
+    <p class="page-hero-breadcrumb"><a href="../index.html">Home</a> / Workbench</p>
+    <h1>ANSYS Workbench</h1>
+    <p class="page-hero-subtitle">Unified project workflows, system coupling, parameter studies, and design exploration.</p>
+  </div>
+</div>
+
+<!-- ── Main ───────────────────────────────────────────────── -->
+<main id="main-content">
+  <div class="content-layout">
+
+    <!-- ── TOC Sidebar ───────────────────────────────────── -->
+    <aside id="toc" class="toc-sidebar" aria-label="Page navigation">
+      <button id="toc-toggle" class="toc-toggle-btn" aria-expanded="true" aria-controls="toc-nav">
+        <span aria-hidden="true">📋</span>
+        <span class="toc-toggle-label">Hide Table of Contents</span>
+      </button>
+      <nav id="toc-nav" class="toc-nav" aria-label="Table of contents">
+        <p class="toc-title">On this page</p>
+        <ul class="toc-list" role="list">
+          <li><a href="#introduction">Introduction</a></li>
+          <li><a href="#what-youll-learn">What You'll Learn</a></li>
+          <li><a href="#tutorial-project">Tutorial 1: Workbench Project Setup</a></li>
+          <li><a href="#tutorial-coupled">Tutorial 2: Thermal-Structural Analysis</a></li>
+          <li><a href="#tips">Tips for Beginners</a></li>
+          <li><a href="#best-practices">Best Practices</a></li>
+          <li><a href="#pitfalls">Common Pitfalls</a></li>
+          <li><a href="#exercises">Suggested Exercises</a></li>
+          <li><a href="#resources">Resources</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- ── Content ───────────────────────────────────────── -->
+    <article class="content-main">
+
+      <!-- Introduction -->
+      <section class="content-section" id="introduction" aria-labelledby="intro-heading">
+        <h2 id="intro-heading">Introduction</h2>
+        <p>ANSYS Workbench is the integration platform that ties together all ANSYS physics solvers — Mechanical, Fluent, CFX, HFSS, Maxwell, and more — into a single, unified project environment. It manages geometry, mesh sharing, physics coupling, parametric design studies, and result reporting through its drag-and-drop Project Schematic interface.</p>
+        <p>Workbench's power lies in its ability to link analysis systems: you can pass temperatures from a thermal simulation directly into a structural simulation, or pass pressure loads from a CFD simulation into an FEA model. This multi-physics capability is what separates high-fidelity engineering simulation from simple single-discipline analysis.</p>
+        <div class="info-box">
+          <strong>Project Schematic:</strong> The central canvas in Workbench. Each analysis type (Fluid Flow, Static Structural, Steady-State Thermal, etc.) is represented as a "system" — a column of cells that flow from Geometry to Results. Systems can be linked to share data.
+        </div>
+      </section>
+
+      <!-- What You'll Learn -->
+      <section class="content-section" id="what-youll-learn" aria-labelledby="learn-heading">
+        <h2 id="learn-heading">What You'll Learn</h2>
+        <ul>
+          <li>How to organise a complete multi-physics simulation project in Workbench</li>
+          <li>How to share geometry and mesh data between different analysis systems</li>
+          <li>How to use the Parameter Manager to define input/output design variables</li>
+          <li>How to run Design of Experiments (DOE) and Response Surface Optimisation</li>
+          <li>How to link Steady-State Thermal and Static Structural systems for coupled analysis</li>
+          <li>How to pass thermal loads as body forces in the structural solver</li>
+          <li>How to use System Coupling for two-way fluid-structure interaction (FSI)</li>
+          <li>How to use ANSYS DesignXplorer to find optimal designs automatically</li>
+        </ul>
+      </section>
+
+      <!-- Tutorial 1: Workbench Project Setup -->
+      <section class="content-section tutorial-item" id="tutorial-project" aria-labelledby="project-heading">
+        <h2 id="project-heading">Tutorial 1 — Setting Up a Workbench Project</h2>
+        <p>This tutorial walks through organising a parametric static structural project from scratch, demonstrating how to define design variables and generate a response surface for geometry optimisation.</p>
+
+        <div class="accordion" role="list">
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="prj-s1-panel" id="prj-s1-btn">
+              <span><span class="accordion-step-label">Step 1</span> Create the Project Schematic</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="prj-s1-panel" role="region" aria-labelledby="prj-s1-btn">
+              <div class="accordion-panel-inner">
+                <p>Open ANSYS Workbench 2024 R1. The empty Project Schematic is displayed. From the left-side <strong>Toolbox</strong>, expand <em>Analysis Systems</em> and drag a <strong>Static Structural</strong> system onto the canvas. A column of five cells appears: Geometry, Model, Setup, Solution, Results.</p>
+                <p>Right-click the <em>Geometry</em> cell and choose <em>Properties</em>. Under Analysis Type, confirm it is set to 3D. Now double-click Geometry to open SpaceClaim. Create a simple I-beam: flanges 100 × 10 mm, web 80 × 6 mm, total length 500 mm. Add this as a single solid body. Return to Workbench.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="prj-s2-panel" id="prj-s2-btn">
+              <span><span class="accordion-step-label">Step 2</span> Define Named Dimensions as Design Parameters</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="prj-s2-panel" role="region" aria-labelledby="prj-s2-btn">
+              <div class="accordion-panel-inner">
+                <p>In SpaceClaim, select the flange width dimension (100 mm). In the Details panel, click the small cube icon next to the dimension value to expose it as a <strong>Workbench Parameter</strong>. A blue <strong>P</strong> appears next to the dimension. Name the parameter <code>FlangeWidth</code>. Repeat for flange thickness (<code>FlangeThick</code>), web height (<code>WebHeight</code>), and web thickness (<code>WebThick</code>).</p>
+                <p>Return to Workbench. In the Project Schematic, a <strong>Parameters</strong> bar appears at the bottom listing your four input parameters with their current values. This is the Parameter Manager — the control centre for design exploration.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="prj-s3-panel" id="prj-s3-btn">
+              <span><span class="accordion-step-label">Step 3</span> Define Output Parameters</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="prj-s3-panel" role="region" aria-labelledby="prj-s3-btn">
+              <div class="accordion-panel-inner">
+                <p>Open the Mechanical model. Apply a fixed support on one end and a 10 kN downward force distributed on the top flange of the other end. Under Solution, insert <em>Total Deformation</em> and <em>Equivalent Stress</em>.</p>
+                <p>Right-click the Total Deformation maximum value in the Details panel and select <em>Create Output Parameter</em>. Name it <code>MaxDeflection</code>. Do the same for the maximum Equivalent Stress — name it <code>MaxStress</code>. These output parameters will be tracked across all design points in your exploration.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="prj-s4-panel" id="prj-s4-btn">
+              <span><span class="accordion-step-label">Step 4</span> Run Design of Experiments</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="prj-s4-panel" role="region" aria-labelledby="prj-s4-btn">
+              <div class="accordion-panel-inner">
+                <p>From the Toolbox, drag a <strong>Design Exploration → Response Surface</strong> system onto the canvas. It automatically links to your existing Static Structural parameters. Double-click <em>Design of Experiments</em>.</p>
+                <p>In the DOE settings, define ranges for each input parameter:</p>
+                <ul>
+                  <li>FlangeWidth: 80–120 mm</li>
+                  <li>FlangeThick: 8–14 mm</li>
+                  <li>WebHeight: 60–100 mm</li>
+                  <li>WebThick: 4–8 mm</li>
+                </ul>
+                <p>Use <em>Optimal Space-Filling</em> DOE type with 20 design points. Click <em>Update All Design Points</em> — Workbench runs 20 FEA simulations automatically (typically 10–30 minutes total).</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="prj-s5-panel" id="prj-s5-btn">
+              <span><span class="accordion-step-label">Step 5</span> Build Response Surface and Optimise</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="prj-s5-panel" role="region" aria-labelledby="prj-s5-btn">
+              <div class="accordion-panel-inner">
+                <p>Open the <em>Response Surface</em> cell. Select <em>Kriging</em> as the metamodel type (Kriging interpolates exactly through all design points and is excellent for structural problems). Click <em>Update</em>.</p>
+                <p>View 2D Response Charts: plot MaxDeflection vs. FlangeWidth for different WebHeight values to see how each variable influences deflection independently. Then add an <em>Optimisation</em> system, set objective: <em>Minimise MaxDeflection</em> with constraint: <em>MaxStress ≤ 150 MPa</em>. Use MOGA (Multi-Objective Genetic Algorithm) and run. The optimiser will find the lightest I-beam cross-section that meets the stress constraint.</p>
+                <div class="tip-box"><strong>Insight:</strong> Parametric design exploration in Workbench can replace hours of manual trial-and-error with an automated, systematic search. The Response Surface is typically 1000× faster to evaluate than the full FEA, enabling thousands of virtual design tests.</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Tutorial 2: Coupled Thermal-Structural Analysis -->
+      <section class="content-section tutorial-item" id="tutorial-coupled" aria-labelledby="coupled-heading">
+        <h2 id="coupled-heading">Tutorial 2 — Coupled Thermal-Structural Analysis</h2>
+        <p>Components operating at elevated temperatures (turbine blades, engine manifolds, electronic PCBs) experience thermal stresses due to differential thermal expansion. This tutorial performs a one-way coupled thermal-structural analysis of a bimetallic strip — a classic thermostat element.</p>
+
+        <div class="accordion" role="list">
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="cpl-s1-panel" id="cpl-s1-btn">
+              <span><span class="accordion-step-label">Step 1</span> Create the Bimetallic Strip Geometry</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="cpl-s1-panel" role="region" aria-labelledby="cpl-s1-btn">
+              <div class="accordion-panel-inner">
+                <p>In SpaceClaim, create two rectangular bodies bonded together:</p>
+                <ul>
+                  <li><strong>Strip 1 (Steel):</strong> 100 mm × 10 mm × 1.5 mm at Z = 0 to 1.5 mm</li>
+                  <li><strong>Strip 2 (Aluminium):</strong> 100 mm × 10 mm × 1.5 mm at Z = 1.5 mm to 3 mm</li>
+                </ul>
+                <p>These two layers are perfectly bonded. Steel has a coefficient of thermal expansion (CTE) of α = 12 × 10⁻⁶ /°C; Aluminium has α = 23 × 10⁻⁶ /°C. When heated, the aluminium expands more, causing the strip to curve — the operating principle of a bimetallic thermostat.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="cpl-s2-panel" id="cpl-s2-btn">
+              <span><span class="accordion-step-label">Step 2</span> Set Up the Thermal Analysis System</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="cpl-s2-panel" role="region" aria-labelledby="cpl-s2-btn">
+              <div class="accordion-panel-inner">
+                <p>In Workbench, add a <strong>Steady-State Thermal</strong> system. Link the Geometry cell from the existing geometry. In Engineering Data, add:</p>
+                <ul>
+                  <li><strong>Structural Steel:</strong> k = 50.2 W/m·K (thermal conductivity)</li>
+                  <li><strong>Aluminium Alloy:</strong> k = 170 W/m·K, density = 2770 kg/m³, Cp = 875 J/kg·K</li>
+                </ul>
+                <p>In the Steady-State Thermal setup, assign the top face of the aluminium layer a <strong>Temperature</strong> boundary of 100°C. Assign the bottom face of the steel layer a <strong>Convection</strong> boundary with film coefficient h = 50 W/m²·K and ambient temperature T_∞ = 22°C. This models a heated component convecting heat to ambient air.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="cpl-s3-panel" id="cpl-s3-btn">
+              <span><span class="accordion-step-label">Step 3</span> Link the Thermal and Structural Systems</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="cpl-s3-panel" role="region" aria-labelledby="cpl-s3-btn">
+              <div class="accordion-panel-inner">
+                <p>Add a <strong>Static Structural</strong> system to the Project Schematic. <strong>Drag the Solution cell of the Thermal system onto the Setup cell of the Static Structural system.</strong> A yellow dashed link appears — this is the one-way coupling that passes the thermal temperature field as a body load into the structural solver.</p>
+                <p>In the Static Structural setup, the temperature distribution from the thermal solution is automatically imported as a body temperature condition. The structural solver will use the temperature field together with the CTE of each material to compute thermal strains: ε_thermal = α × ΔT(x,y,z).</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="cpl-s4-panel" id="cpl-s4-btn">
+              <span><span class="accordion-step-label">Step 4</span> Apply Structural Boundary Conditions and Solve</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="cpl-s4-panel" role="region" aria-labelledby="cpl-s4-btn">
+              <div class="accordion-panel-inner">
+                <p>In the Static Structural setup, apply a <strong>Fixed Support</strong> on the left end face of both strips (cantilever boundary condition). Make sure both steel and aluminium bodies are included in the same Model cell and share nodes at their interface (use Shared Topology in SpaceClaim for a perfect bond).</p>
+                <p>Insert a <strong>Bonded Contact</strong> between the mating faces of the steel and aluminium strips if Shared Topology was not used. Under Solution, add: Total Deformation, Equivalent Stress, and Thermal Strain. Enable <em>Large Deflection</em> in Analysis Settings since the strip may bend significantly. Solve both systems.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="cpl-s5-panel" id="cpl-s5-btn">
+              <span><span class="accordion-step-label">Step 5</span> Interpret Results and Verify with Analytical Formula</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="cpl-s5-panel" role="region" aria-labelledby="cpl-s5-btn">
+              <div class="accordion-panel-inner">
+                <p>View Total Deformation — the strip should curve visibly toward the steel side (lower CTE). The tip deflection δ can be estimated analytically:</p>
+                <pre><code>For a bimetallic cantilever strip (Timoshenko 1925):
+
+δ = (3(α₂−α₁)ΔT L²) / (2h) × K(m,n)
+
+where:
+  α₁ = 12e-6 /°C (Steel), α₂ = 23e-6 /°C (Al)
+  ΔT = average temperature rise ≈ 55°C
+  L = 100 mm, h = 3 mm (total thickness)
+  K(m,n) ≈ 1.0 for equal thickness, equal width layers
+  δ ≈ (3 × 11e-6 × 55 × 100²) / (2 × 3) ≈ 3.0 mm</code></pre>
+                <p>Compare your FEA tip deflection to this estimate. They should agree within 10%, with differences due to the non-uniform temperature field from the thermal analysis (vs. uniform ΔT in the formula). This coupled workflow represents how engineers validate thermal actuator and electronic packaging designs.</p>
+                <div class="info-box"><strong>Key Learning:</strong> The temperature distribution from the thermal solver (which includes non-uniform heating from convection) produces a more realistic — and typically more conservative — stress field than assuming uniform ΔT throughout the part.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="cpl-s6-panel" id="cpl-s6-btn">
+              <span><span class="accordion-step-label">Step 6</span> Parameter Study — Effect of Temperature</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="cpl-s6-panel" role="region" aria-labelledby="cpl-s6-btn">
+              <div class="accordion-panel-inner">
+                <p>In SpaceClaim, expose the applied temperature (100°C) as a Workbench parameter <code>TopTemp</code>. In the Parameter Manager, create a parameter table with TopTemp ranging from 30°C to 200°C in steps of 10°C. Click <em>Update All Design Points</em>.</p>
+                <p>Plot MaxDeflection vs. TopTemp. The relationship should be nearly linear — confirming that for small deflections, curvature scales linearly with ΔT. Note the temperature at which the maximum stress exceeds the yield stress of either material — this is the design limit temperature for the strip.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Tips -->
+      <section class="content-section" id="tips" aria-labelledby="tips-heading">
+        <h2 id="tips-heading">Tips for Beginners</h2>
+        <ul>
+          <li><strong>Save frequently and use Archive.</strong> Workbench projects contain large data files. Use <em>File → Archive</em> to create portable .wbpz archives that include all solver data and can be shared or stored safely.</li>
+          <li><strong>Use descriptive system names.</strong> Right-click each system in the Schematic and rename it (e.g., "Thermal — Heated Manifold", "Structural — Stress after Thermal") to keep complex multi-physics projects navigable.</li>
+          <li><strong>Understand cell states.</strong> Green tick = up to date; yellow lightning bolt = needs update; red/question mark = incomplete setup. Always ensure all cells are green before interpreting results.</li>
+          <li><strong>Check linked cells carefully.</strong> When two systems share geometry or mesh, modifying the shared cell updates both systems. This is powerful but can cause unexpected re-solves of expensive simulations.</li>
+        </ul>
+      </section>
+
+      <!-- Best Practices -->
+      <section class="content-section" id="best-practices" aria-labelledby="bp-heading">
+        <h2 id="bp-heading">Best Practices</h2>
+        <ul>
+          <li><strong>One-way vs. two-way coupling:</strong> One-way (thermal → structural) is valid when the structural deformation is small enough that it doesn't significantly change the thermal boundary conditions. Two-way coupling (System Coupling with iterative data transfer) is needed for FSI problems where fluid forces deform the structure enough to change the flow field.</li>
+          <li><strong>Parameter space exploration first, optimisation second:</strong> Always run a DOE to understand sensitivity (which inputs have the most effect on outputs) before running an optimiser. This prevents optimisers from converging to local minima in regions you care about.</li>
+          <li><strong>Use Scripting for repetitive tasks.</strong> Workbench supports Python scripting (<em>Tools → Journal/Scripting</em>). Record a session to automate repetitive model setup tasks and ensure reproducibility.</li>
+          <li><strong>Validate each physics independently.</strong> Before coupling, ensure each physics simulation (thermal alone, structural alone) produces correct results with known benchmark data. Coupling errors are much harder to debug than individual solver errors.</li>
+        </ul>
+      </section>
+
+      <!-- Pitfalls -->
+      <section class="content-section" id="pitfalls" aria-labelledby="pitfalls-heading">
+        <h2 id="pitfalls-heading">Common Pitfalls</h2>
+        <ul>
+          <li><strong>Missing CTE data:</strong> If coefficient of thermal expansion is not defined in Engineering Data, the thermal strain will be zero and no thermal stress will be generated — a common silent error. Always verify material properties include CTE for thermomechanical analyses.</li>
+          <li><strong>Reference temperature mismatch:</strong> ANSYS uses a stress-free reference temperature (default 22°C) to compute thermal strains. If your components are stress-free at a different temperature (e.g., 100°C cure temperature for composites), set the reference temperature accordingly.</li>
+          <li><strong>Parameter update failures:</strong> If a design point fails during a parameter sweep, Workbench marks it as failed but continues with others. Check failed points individually — they often indicate the parametric geometry became invalid (e.g., web height &gt; total beam height).</li>
+          <li><strong>Forgetting to re-solve after geometry changes:</strong> Modifying a SpaceClaim geometry parameter does not automatically trigger a solve. Look for yellow lightning bolts in all downstream cells and click <em>Update Project</em> to propagate changes.</li>
+        </ul>
+      </section>
+
+      <!-- Exercises -->
+      <section class="content-section" id="exercises" aria-labelledby="exercises-heading">
+        <h2 id="exercises-heading">Suggested Exercises</h2>
+        <ol>
+          <li>Extend Tutorial 1 to a multi-objective optimisation: simultaneously minimise maximum deflection and total beam weight (cross-sectional area × density × length). Plot the Pareto front and identify the knee point.</li>
+          <li>Add a Transient Thermal system linked to the Steady-State Thermal to model the time history of temperature rise from ambient (22°C) to steady state. How long does it take the strip to reach 95% of its steady-state tip deflection?</li>
+          <li>Link a Fluid Flow (Fluent) system and a Static Structural system via System Coupling to perform a one-way FSI analysis: compute the pressure on a flexible beam in cross-flow and the resulting bending.</li>
+          <li>Set up a fatigue analysis (ANSYS Fatigue Tool) on the bimetallic strip cycling between 22°C and 100°C. Determine how many thermal cycles the strip can withstand before fatigue failure.</li>
+          <li>Use ANSYS DesignXplorer Response Surface Optimisation to minimise the weight of a turbine blade cross-section subject to a maximum creep strain rate constraint at 700°C operating temperature.</li>
+        </ol>
+      </section>
+
+      <!-- Resources -->
+      <section class="content-section" id="resources" aria-labelledby="resources-heading">
+        <h2 id="resources-heading">Resources</h2>
+        <ul class="resource-list" role="list">
+          <li><a href="https://ansyshelp.ansys.com/account/secured?returnurl=/Views/Secured/corp/v241/en/wb2_help/wb2_help.html" target="_blank" rel="noopener noreferrer">ANSYS Workbench User's Guide</a></li>
+          <li><a href="https://ansyshelp.ansys.com/account/secured?returnurl=/Views/Secured/corp/v241/en/sc_ug/sc_ug.html" target="_blank" rel="noopener noreferrer">ANSYS System Coupling User's Guide</a></li>
+          <li><a href="https://innovationspace.ansys.com/courses/courses/intro-ansys-workbench/" target="_blank" rel="noopener noreferrer">ANSYS Workbench Innovation Course (free)</a></li>
+          <li><a href="https://www.ansys.com/training-center/course-catalog/simulation-driven-design" target="_blank" rel="noopener noreferrer">ANSYS Simulation-Driven Design Training</a></li>
+          <li><a href="https://forum.ansys.com/forums/forum/simulation-tools/" target="_blank" rel="noopener noreferrer">ANSYS Simulation Tools Forum</a></li>
+        </ul>
+      </section>
+
+    </article>
+  </div>
+</main>
+
+<!-- ── Footer ──────────────────────────────────────────────── -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><span>ANSYS</span> Tutorials</div>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="../index.html">Home</a>
+      <a href="getting-started.html">Getting Started</a>
+      <a href="mechanical.html">Mechanical</a>
+      <a href="fluent.html">Fluent</a>
+      <a href="hfss.html">HFSS</a>
+    </nav>
+    <p class="footer-copy">© <span id="footer-year"></span> ANSYS Tutorials. Educational use only.</p>
+  </div>
+</footer>
+
+<script>document.getElementById('footer-year').textContent = new Date().getFullYear();</script>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Getting Started with ANSYS — install the software, learn the interface, and run your first simulation with step-by-step guidance." />
+  <meta property="og:title" content="Getting Started with ANSYS | ANSYS Tutorials" />
+  <meta property="og:type" content="website" />
+  <title>Getting Started | ANSYS Tutorials</title>
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<!-- ── Navbar ─────────────────────────────────────────────── -->
+<header>
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="../index.html" class="nav-brand" aria-label="ANSYS Tutorials home">
+        <div class="nav-brand-logo" aria-hidden="true">AN</div>
+        <span class="nav-brand-name"><span>ANSYS</span> Tutorials</span>
+      </a>
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="getting-started.html">Getting Started</a></li>
+        <li><a href="mechanical.html">Mechanical</a></li>
+        <li><a href="fluent.html">Fluent</a></li>
+        <li><a href="hfss.html">HFSS</a></li>
+        <li><a href="workbench.html">Workbench</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch to dark mode" title="Toggle dark mode">🌙</button>
+        <button id="nav-hamburger" class="btn-hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- ── Page Hero ──────────────────────────────────────────── -->
+<div class="page-hero">
+  <div class="page-hero-content">
+    <p class="page-hero-breadcrumb"><a href="../index.html">Home</a> / Getting Started</p>
+    <h1>Getting Started with ANSYS</h1>
+    <p class="page-hero-subtitle">Everything you need to install, configure, and run your first simulation.</p>
+  </div>
+</div>
+
+<!-- ── Main ───────────────────────────────────────────────── -->
+<main id="main-content">
+  <div class="content-layout">
+
+    <!-- ── TOC Sidebar ───────────────────────────────────── -->
+    <aside id="toc" class="toc-sidebar" aria-label="Page navigation">
+      <button id="toc-toggle" class="toc-toggle-btn" aria-expanded="true" aria-controls="toc-nav">
+        <span aria-hidden="true">📋</span>
+        <span class="toc-toggle-label">Hide Table of Contents</span>
+      </button>
+      <nav id="toc-nav" class="toc-nav" aria-label="Table of contents">
+        <p class="toc-title">On this page</p>
+        <ul class="toc-list" role="list">
+          <li><a href="#introduction">Introduction</a></li>
+          <li><a href="#what-youll-learn">What You'll Learn</a></li>
+          <li><a href="#tutorial-install">Tutorial 1: Installing ANSYS</a></li>
+          <li><a href="#tutorial-first-sim">Tutorial 2: First Simulation</a></li>
+          <li><a href="#tips">Tips for Beginners</a></li>
+          <li><a href="#best-practices">Best Practices</a></li>
+          <li><a href="#pitfalls">Common Pitfalls</a></li>
+          <li><a href="#exercises">Suggested Exercises</a></li>
+          <li><a href="#resources">Resources</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- ── Content ───────────────────────────────────────── -->
+    <article class="content-main">
+
+      <!-- Introduction -->
+      <section class="content-section" id="introduction" aria-labelledby="intro-heading">
+        <h2 id="intro-heading">Introduction</h2>
+        <p>ANSYS is the world's leading engineering simulation software suite. It enables engineers and researchers to design, validate, and optimize products through virtual prototyping — dramatically reducing the need for physical testing while improving design quality and confidence.</p>
+        <p>This module is designed for absolute beginners. You do not need prior simulation experience. By the end of this guide you will have ANSYS installed and running, and you will have completed your first real simulation from geometry to results.</p>
+        <div class="info-box">
+          <strong>Note:</strong> These tutorials are written for ANSYS 2024 R1 (Student Edition). Most steps apply to earlier versions, but menu locations may differ slightly.
+        </div>
+      </section>
+
+      <!-- What You'll Learn -->
+      <section class="content-section" id="what-youll-learn" aria-labelledby="learn-heading">
+        <h2 id="learn-heading">What You'll Learn</h2>
+        <ul>
+          <li>How to download and install ANSYS Student Edition on Windows or Linux</li>
+          <li>How to launch ANSYS Workbench and navigate the project schematic</li>
+          <li>How to import or create simple 3D geometry using SpaceClaim or DesignModeler</li>
+          <li>How to generate a finite element mesh and assess mesh quality</li>
+          <li>How to apply material properties, boundary conditions, and loads</li>
+          <li>How to run a solver and monitor convergence</li>
+          <li>How to post-process results: deformation, stress, and reaction forces</li>
+          <li>How to export and present your simulation results</li>
+        </ul>
+      </section>
+
+      <!-- Tutorial 1: Installing ANSYS -->
+      <section class="content-section tutorial-item" id="tutorial-install" aria-labelledby="install-heading">
+        <h2 id="install-heading">Tutorial 1 — Installing ANSYS</h2>
+        <p>Follow these steps to install ANSYS Student Edition, which is free and supports models up to 512k nodes/elements — more than enough for learning.</p>
+
+        <div class="accordion" role="list">
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="install-step1-panel" id="install-step1-btn">
+              <span><span class="accordion-step-label">Step 1</span> Create an ANSYS Account &amp; Download</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="install-step1-panel" role="region" aria-labelledby="install-step1-btn">
+              <div class="accordion-panel-inner">
+                <p>Visit <strong>ansys.com/academic/students</strong> and click <em>Download Student</em>. You will need to register with a valid academic email address (university or school). Fill in the registration form and verify your email.</p>
+                <p>After verification, log in to the ANSYS Customer Portal. Navigate to <strong>Downloads → ANSYS Student</strong> and select the latest version (2024 R1 or newer). Download the installer — the file is approximately 10–16 GB, so use a fast connection or a campus network.</p>
+                <div class="tip-box"><strong>Tip:</strong> Use a wired Ethernet connection for the download. Wi-Fi interruptions can corrupt large installer packages.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="install-step2-panel" id="install-step2-btn">
+              <span><span class="accordion-step-label">Step 2</span> Check System Requirements</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="install-step2-panel" role="region" aria-labelledby="install-step2-btn">
+              <div class="accordion-panel-inner">
+                <p>Before running the installer, confirm your machine meets the minimum requirements:</p>
+                <ul>
+                  <li><strong>OS:</strong> Windows 10/11 (64-bit) or Red Hat/CentOS/Rocky Linux 8+</li>
+                  <li><strong>RAM:</strong> 8 GB minimum; 16 GB recommended</li>
+                  <li><strong>Disk:</strong> 50 GB free space (SSD strongly recommended)</li>
+                  <li><strong>CPU:</strong> x64 processor, 4+ cores recommended</li>
+                  <li><strong>GPU:</strong> A dedicated GPU with 2 GB VRAM speeds up 3D rendering considerably</li>
+                  <li><strong>Internet:</strong> Required for license validation (Student Edition uses floating license tied to your ANSYS ID)</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="install-step3-panel" id="install-step3-btn">
+              <span><span class="accordion-step-label">Step 3</span> Run the Installer</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="install-step3-panel" role="region" aria-labelledby="install-step3-btn">
+              <div class="accordion-panel-inner">
+                <p>Extract the downloaded archive (or mount the ISO) and run <code>setup.exe</code> (Windows) or the appropriate shell script (Linux) as administrator/root. Accept the license agreement and choose an installation directory — the default (<code>C:\Program Files\ANSYS Inc\</code>) is recommended on Windows.</p>
+                <p>Select the products you want to install. For this module select: <strong>ANSYS Workbench</strong>, <strong>ANSYS Mechanical</strong>, <strong>ANSYS SpaceClaim</strong>, and <strong>ANSYS Fluent</strong>. Click <em>Install</em> and wait — installation typically takes 20–40 minutes.</p>
+                <div class="warning-box"><strong>Warning:</strong> Do not interrupt the installation process. Partial installs can corrupt the product database and require a full reinstall.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="install-step4-panel" id="install-step4-btn">
+              <span><span class="accordion-step-label">Step 4</span> Configure the License</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="install-step4-panel" role="region" aria-labelledby="install-step4-btn">
+              <div class="accordion-panel-inner">
+                <p>After installation, launch the <strong>ANSYS License Manager</strong> from the Start menu. In the <em>Specify License Server</em> dialog, enter your ANSYS Student license server hostname (provided in your Student account page). Click <em>Add Server</em> then <em>Apply</em>.</p>
+                <p>Open ANSYS Workbench. If the license is configured correctly, the startup splash will display your license type as <em>ANSYS Academic Student</em> and the product list will be populated. If you see a license error, double-check the server address and confirm your firewall allows outbound TCP on port 2325.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="install-step5-panel" id="install-step5-btn">
+              <span><span class="accordion-step-label">Step 5</span> Verify the Installation</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="install-step5-panel" role="region" aria-labelledby="install-step5-btn">
+              <div class="accordion-panel-inner">
+                <p>Launch <strong>ANSYS Workbench 2024 R1</strong>. The Project Schematic window should open. From the <em>Toolbox</em> panel on the left, drag a <strong>Static Structural</strong> system onto the canvas. If all cells (Geometry, Model, Setup, Solution, Results) appear, your installation is complete and working.</p>
+                <p>Also verify SpaceClaim by double-clicking the <em>Geometry</em> cell — SpaceClaim should launch and show a blank modeling environment. Close SpaceClaim when done. You are ready to proceed to Tutorial 2.</p>
+                <div class="tip-box"><strong>Tip:</strong> Run ANSYS Workbench at least once while connected to the internet so the Student license is cached. After that, short offline sessions (up to 5 days) are possible.</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Tutorial 2: First Simulation -->
+      <section class="content-section tutorial-item" id="tutorial-first-sim" aria-labelledby="first-sim-heading">
+        <h2 id="first-sim-heading">Tutorial 2 — Your First Simulation</h2>
+        <p>In this tutorial you will perform a simple static structural analysis on a rectangular steel plate with a central hole under uniaxial tension — a classic benchmark problem where analytical solutions exist for verification.</p>
+
+        <div class="accordion" role="list">
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="sim-step1-panel" id="sim-step1-btn">
+              <span><span class="accordion-step-label">Step 1</span> Create the Geometry</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="sim-step1-panel" role="region" aria-labelledby="sim-step1-btn">
+              <div class="accordion-panel-inner">
+                <p>Open ANSYS Workbench. Drag a <strong>Static Structural</strong> analysis system from the Toolbox onto the Project Schematic. Double-click the <em>Geometry</em> cell to open SpaceClaim.</p>
+                <p>In SpaceClaim, select the <em>Sketch</em> tab and draw a <strong>100 mm × 200 mm rectangle</strong> on the XY plane. Use the <em>Pull</em> tool to extrude it <strong>10 mm</strong> in the Z direction. Next, use <em>Sketch → Circle</em> to draw a <strong>20 mm diameter circle</strong> centered at the midpoint of the rectangle. Pull the circle inward to create a through-hole. Click <em>File → Close and Return to Workbench</em>.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="sim-step2-panel" id="sim-step2-btn">
+              <span><span class="accordion-step-label">Step 2</span> Define Material Properties</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="sim-step2-panel" role="region" aria-labelledby="sim-step2-btn">
+              <div class="accordion-panel-inner">
+                <p>In the Workbench Project Schematic, double-click <em>Engineering Data</em>. The Engineering Data Sources panel opens. ANSYS already includes <strong>Structural Steel</strong> with Young's modulus = 200 GPa and Poisson's ratio = 0.3 — these are the properties we need. Confirm it is enabled (tick in the left column) and close Engineering Data to return to the Project Schematic.</p>
+                <div class="info-box"><strong>Note:</strong> For custom materials, click <em>Add Material</em>, enter a name, and manually enter density, elastic modulus, and Poisson's ratio. You can also import materials from the ANSYS GRANTA database.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="sim-step3-panel" id="sim-step3-btn">
+              <span><span class="accordion-step-label">Step 3</span> Generate the Mesh</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="sim-step3-panel" role="region" aria-labelledby="sim-step3-btn">
+              <div class="accordion-panel-inner">
+                <p>Double-click the <em>Model</em> cell to open ANSYS Mechanical. In the Outline tree, expand <em>Mesh</em>. Right-click <em>Mesh</em> and choose <em>Insert → Sizing</em>. Select the circular edge of the hole and set Element Size to <strong>2 mm</strong> — finer near the stress concentration region. For the overall body, right-click <em>Mesh → Insert → Sizing</em>, select the body, and set Element Size to <strong>5 mm</strong>.</p>
+                <p>Right-click <em>Mesh → Generate Mesh</em>. ANSYS will create a hex-dominant mesh. Inspect the mesh quality by selecting <em>Mesh Quality → Element Quality</em> in the Details panel — values above 0.5 are acceptable; values close to 1.0 are excellent. Refine if needed.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="sim-step4-panel" id="sim-step4-btn">
+              <span><span class="accordion-step-label">Step 4</span> Apply Boundary Conditions &amp; Loads</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="sim-step4-panel" role="region" aria-labelledby="sim-step4-btn">
+              <div class="accordion-panel-inner">
+                <p>In the Mechanical Outline tree, expand <em>Static Structural</em>. Right-click and select <em>Insert → Fixed Support</em>. Select the left face (100 mm × 10 mm) of the plate — this prevents all translation and rotation on that face.</p>
+                <p>Right-click <em>Static Structural → Insert → Force</em>. Select the right face. In the Details panel, set Direction to <em>Normal To</em> and Magnitude to <strong>10,000 N</strong> (10 kN) in the positive X direction. This applies a uniform tensile load across the face, resulting in a nominal stress of σ = F/A = 10,000 / (100 × 10) × 10⁻⁶ = 10 MPa.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="sim-step5-panel" id="sim-step5-btn">
+              <span><span class="accordion-step-label">Step 5</span> Solve and Post-Process Results</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="sim-step5-panel" role="region" aria-labelledby="sim-step5-btn">
+              <div class="accordion-panel-inner">
+                <p>In the Outline, select <em>Solution</em>. Right-click and insert: <strong>Total Deformation</strong>, <strong>Equivalent (von Mises) Stress</strong>, and <strong>Maximum Principal Stress</strong>. Click the yellow lightning bolt <em>Solve</em> button in the toolbar.</p>
+                <p>After solving (30–60 seconds), click <em>Total Deformation</em> to view the color-map. The maximum deformation should be on the right face. Click <em>Equivalent Stress</em> — you should observe stress concentration around the hole. The peak stress should be approximately <strong>30 MPa</strong>, which is the theoretical value: σ_max = K_t × σ_nom ≈ 3 × 10 MPa for a plate with a small central hole (stress concentration factor K_t ≈ 3). This verifies your model.</p>
+                <div class="tip-box"><strong>Verification:</strong> The analytical stress concentration factor for a circular hole in an infinite plate under uniaxial tension is exactly 3.0. Our finite plate gives a slightly different value — check how close your result is and note the effect of mesh refinement.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="sim-step6-panel" id="sim-step6-btn">
+              <span><span class="accordion-step-label">Step 6</span> Save and Export Your Report</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="sim-step6-panel" role="region" aria-labelledby="sim-step6-btn">
+              <div class="accordion-panel-inner">
+                <p>Select <em>File → Save Project</em> to save the Workbench project (*.wbpj + supporting folder). To generate a report, go to <em>Tools → Report Preview</em> in Mechanical — ANSYS generates an HTML report with all your result images and settings automatically.</p>
+                <p>You can also right-click any result plot and choose <em>Export → Image</em> (PNG) or <em>Export Data → Excel/CSV</em> to extract numerical values for post-processing in external tools like Python, MATLAB, or Excel.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Tips for Beginners -->
+      <section class="content-section" id="tips" aria-labelledby="tips-heading">
+        <h2 id="tips-heading">Tips for Beginners</h2>
+        <ul>
+          <li><strong>Start simple, then add complexity.</strong> Validate your model against known analytical solutions or published benchmark results before tackling novel geometry.</li>
+          <li><strong>Document every step.</strong> Add comments in the Workbench project notes panel so you remember why you made each modelling decision.</li>
+          <li><strong>Check units consistently.</strong> ANSYS Mechanical uses metric (SI) by default. Go to <em>Tools → Options → Unit System</em> to confirm before entering any values.</li>
+          <li><strong>Use ANSYS Help (F1 key).</strong> The built-in help documentation is extensive and includes theory references for every solver type.</li>
+          <li><strong>Monitor solver messages.</strong> After solving, read the Solution Information cell carefully for any warnings about poor mesh quality, nonconvergence, or unconstrained rigid body motion.</li>
+        </ul>
+      </section>
+
+      <!-- Best Practices -->
+      <section class="content-section" id="best-practices" aria-labelledby="bp-heading">
+        <h2 id="bp-heading">Best Practices</h2>
+        <ul>
+          <li><strong>Mesh convergence study:</strong> Always run the same simulation with two additional mesh refinements (coarse, medium, fine) to confirm that your result quantity of interest has converged.</li>
+          <li><strong>Symmetry exploitation:</strong> Use symmetry planes to reduce model size. A symmetric problem can often be solved with ¼ or ⅛ of the full model, saving significant compute time.</li>
+          <li><strong>Consistent naming:</strong> Name boundary conditions, materials, and results clearly (e.g., "Fixed_Left_Face", "Steel_AISI_1020") to keep complex models manageable.</li>
+          <li><strong>Version control:</strong> Save incremental versions of your project (e.g., v1_coarse_mesh, v2_refined) using <em>File → Archive</em> so you can always revert to an earlier state.</li>
+          <li><strong>Interpret outputs physically:</strong> Before reporting a maximum stress value, ask yourself whether the location and magnitude make physical sense. Singularities at sharp corners are numerical artefacts, not real stress concentrations.</li>
+        </ul>
+      </section>
+
+      <!-- Common Pitfalls -->
+      <section class="content-section" id="pitfalls" aria-labelledby="pitfalls-heading">
+        <h2 id="pitfalls-heading">Common Pitfalls</h2>
+        <div class="warning-box">
+          <strong>⚠ Rigid Body Motion:</strong> If you forget to fix all six degrees of freedom with appropriate supports, the solver will report "rigid body motion detected" and fail to converge. Always ensure your model is fully constrained against translation and rotation.
+        </div>
+        <ul>
+          <li><strong>Wrong unit system:</strong> Entering geometry in millimetres but forces in Newtons while ANSYS is in the mNmm system leads to enormous errors. Always verify your active unit system in the status bar.</li>
+          <li><strong>Over-constrained models:</strong> Applying contradictory boundary conditions (e.g., Fixed Support and Displacement on the same face) causes solver warnings and incorrect results.</li>
+          <li><strong>Ignoring mesh quality:</strong> A fast mesh generation that produces many low-quality elements will give inaccurate results. Always check Element Quality, Skewness, and Orthogonal Quality metrics.</li>
+          <li><strong>Not reading warnings:</strong> ANSYS Solution Information contains important solver messages. Many beginners skip this panel and miss critical accuracy warnings.</li>
+          <li><strong>Applying point loads directly:</strong> Concentrated forces at single nodes create artificial stress singularities. Distribute loads over faces or use remote forces where appropriate.</li>
+        </ul>
+      </section>
+
+      <!-- Suggested Exercises -->
+      <section class="content-section" id="exercises" aria-labelledby="exercises-heading">
+        <h2 id="exercises-heading">Suggested Exercises</h2>
+        <ol>
+          <li>Repeat Tutorial 2 with an elliptical hole and compare the stress concentration factor to Inglis's analytical solution.</li>
+          <li>Perform a mesh convergence study on the plate-with-hole model. Plot peak von Mises stress vs. element count on a log-log scale.</li>
+          <li>Change the load from 10 kN to 50 kN and observe how deformation and stress scale. Verify linearity (stress should scale proportionally for linear elastic problems).</li>
+          <li>Replace the steel material with aluminium (E = 70 GPa, ν = 0.33) and compare the deformation to the steel case. The stress distribution should be identical — can you explain why?</li>
+          <li>Add a second analysis system (Modal) linked to the same geometry and mesh. Determine the first five natural frequencies of the plate and describe the corresponding mode shapes.</li>
+        </ol>
+      </section>
+
+      <!-- Resources -->
+      <section class="content-section" id="resources" aria-labelledby="resources-heading">
+        <h2 id="resources-heading">Resources</h2>
+        <ul class="resource-list" role="list">
+          <li><a href="https://www.ansys.com/academic/students" target="_blank" rel="noopener noreferrer">ANSYS Student Edition Download</a></li>
+          <li><a href="https://ansyshelp.ansys.com/" target="_blank" rel="noopener noreferrer">ANSYS Online Help Portal</a></li>
+          <li><a href="https://forum.ansys.com/" target="_blank" rel="noopener noreferrer">ANSYS Learning Forum</a></li>
+          <li><a href="https://www.ansys.com/training-center/course-catalog" target="_blank" rel="noopener noreferrer">ANSYS Training Courses</a></li>
+          <li><a href="https://innovationspace.ansys.com/courses/" target="_blank" rel="noopener noreferrer">ANSYS Innovation Courses (free)</a></li>
+        </ul>
+      </section>
+
+    </article>
+  </div><!-- /.content-layout -->
+</main>
+
+<!-- ── Footer ──────────────────────────────────────────────── -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><span>ANSYS</span> Tutorials</div>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="../index.html">Home</a>
+      <a href="mechanical.html">Mechanical</a>
+      <a href="fluent.html">Fluent</a>
+      <a href="hfss.html">HFSS</a>
+      <a href="workbench.html">Workbench</a>
+    </nav>
+    <p class="footer-copy">© <span id="footer-year"></span> ANSYS Tutorials. Educational use only.</p>
+  </div>
+</footer>
+
+<script>document.getElementById('footer-year').textContent = new Date().getFullYear();</script>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

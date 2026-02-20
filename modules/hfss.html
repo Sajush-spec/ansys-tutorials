@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ANSYS HFSS tutorials — 3D electromagnetic simulation for antenna design, waveguides, RF components, and high-frequency electronics." />
+  <meta property="og:title" content="ANSYS HFSS Tutorials | ANSYS Tutorials" />
+  <meta property="og:type" content="website" />
+  <title>ANSYS HFSS | ANSYS Tutorials</title>
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<!-- ── Navbar ─────────────────────────────────────────────── -->
+<header>
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="../index.html" class="nav-brand" aria-label="ANSYS Tutorials home">
+        <div class="nav-brand-logo" aria-hidden="true">AN</div>
+        <span class="nav-brand-name"><span>ANSYS</span> Tutorials</span>
+      </a>
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="getting-started.html">Getting Started</a></li>
+        <li><a href="mechanical.html">Mechanical</a></li>
+        <li><a href="fluent.html">Fluent</a></li>
+        <li><a href="hfss.html">HFSS</a></li>
+        <li><a href="workbench.html">Workbench</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch to dark mode" title="Toggle dark mode">🌙</button>
+        <button id="nav-hamburger" class="btn-hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- ── Page Hero ──────────────────────────────────────────── -->
+<div class="page-hero">
+  <div class="page-hero-content">
+    <p class="page-hero-breadcrumb"><a href="../index.html">Home</a> / HFSS</p>
+    <h1>ANSYS HFSS</h1>
+    <p class="page-hero-subtitle">3D electromagnetic field simulation for antenna design, RF components, and signal integrity analysis.</p>
+  </div>
+</div>
+
+<!-- ── Main ───────────────────────────────────────────────── -->
+<main id="main-content">
+  <div class="content-layout">
+
+    <!-- ── TOC Sidebar ───────────────────────────────────── -->
+    <aside id="toc" class="toc-sidebar" aria-label="Page navigation">
+      <button id="toc-toggle" class="toc-toggle-btn" aria-expanded="true" aria-controls="toc-nav">
+        <span aria-hidden="true">📋</span>
+        <span class="toc-toggle-label">Hide Table of Contents</span>
+      </button>
+      <nav id="toc-nav" class="toc-nav" aria-label="Table of contents">
+        <p class="toc-title">On this page</p>
+        <ul class="toc-list" role="list">
+          <li><a href="#introduction">Introduction</a></li>
+          <li><a href="#what-youll-learn">What You'll Learn</a></li>
+          <li><a href="#tutorial-antenna">Tutorial 1: Patch Antenna</a></li>
+          <li><a href="#tutorial-waveguide">Tutorial 2: Waveguide</a></li>
+          <li><a href="#tips">Tips for Beginners</a></li>
+          <li><a href="#best-practices">Best Practices</a></li>
+          <li><a href="#pitfalls">Common Pitfalls</a></li>
+          <li><a href="#exercises">Suggested Exercises</a></li>
+          <li><a href="#resources">Resources</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- ── Content ───────────────────────────────────────── -->
+    <article class="content-main">
+
+      <!-- Introduction -->
+      <section class="content-section" id="introduction" aria-labelledby="intro-heading">
+        <h2 id="intro-heading">Introduction</h2>
+        <p>ANSYS HFSS (High Frequency Structure Simulator) is the gold-standard 3D electromagnetic field simulator for designing and analysing high-frequency electronic components. It solves the full-wave Maxwell's equations using the finite element method (FEM) in the frequency domain, making it suitable for structures where the wavelength is comparable to or smaller than the structure dimensions.</p>
+        <p>HFSS is used extensively in antenna design (smartphone antennas, phased arrays, reflectors), RF/microwave component design (filters, couplers, connectors), and signal integrity analysis for high-speed digital PCBs. The software calculates S-parameters, radiation patterns, gain, impedance, and near/far fields.</p>
+        <div class="info-box">
+          <strong>Key Concept:</strong> HFSS solves for the electric field <strong>E</strong> that satisfies Maxwell's curl equations. Unlike FDTD (time-domain) methods, FEM in HFSS naturally handles complex geometries and inhomogeneous materials with curved boundaries.
+        </div>
+      </section>
+
+      <!-- What You'll Learn -->
+      <section class="content-section" id="what-youll-learn" aria-labelledby="learn-heading">
+        <h2 id="learn-heading">What You'll Learn</h2>
+        <ul>
+          <li>How to create 3D electromagnetic models in the HFSS geometry editor</li>
+          <li>How to assign material properties: conductors, dielectrics, and perfect conductors</li>
+          <li>How to define radiation boundaries and perfectly matched layers (PML)</li>
+          <li>How to create port excitations: lumped ports, wave ports, and coaxial feeds</li>
+          <li>How to set up frequency sweep solutions (discrete, fast sweep, interpolating)</li>
+          <li>How to extract and interpret S-parameters (return loss S11, insertion loss S21)</li>
+          <li>How to plot antenna radiation patterns, gain, and directivity</li>
+          <li>How to use parametric analysis to optimise antenna dimensions for target frequency</li>
+        </ul>
+      </section>
+
+      <!-- Tutorial 1: Patch Antenna -->
+      <section class="content-section tutorial-item" id="tutorial-antenna" aria-labelledby="antenna-heading">
+        <h2 id="antenna-heading">Tutorial 1 — Designing a Simple Patch Antenna</h2>
+        <p>This tutorial designs a microstrip patch antenna resonating at <strong>2.4 GHz</strong> (Wi-Fi band) on an FR-4 substrate. You will design the patch dimensions using transmission line theory, simulate in HFSS, and tune for minimum return loss at the target frequency.</p>
+
+        <div class="accordion" role="list">
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="ant-s1-panel" id="ant-s1-btn">
+              <span><span class="accordion-step-label">Step 1</span> Calculate Patch Dimensions</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="ant-s1-panel" role="region" aria-labelledby="ant-s1-btn">
+              <div class="accordion-panel-inner">
+                <p>Using transmission line theory for a rectangular microstrip patch on FR-4 (εr = 4.4, h = 1.6 mm, target f₀ = 2.4 GHz):</p>
+                <pre><code>Patch width:  W = c/(2f₀) × √(2/(εr+1)) ≈ 38.0 mm
+Effective εr: εr_eff = (εr+1)/2 + (εr-1)/2 × (1+12h/W)^(-0.5) ≈ 4.08
+Patch length: L = c/(2f₀×√εr_eff) − 2×ΔL ≈ 29.4 mm
+              (ΔL ≈ 0.824 mm, fringing correction)</code></pre>
+                <p>These are starting values. HFSS simulation will show the actual resonant frequency, and you will tune the patch length in the parametric step.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="ant-s2-panel" id="ant-s2-btn">
+              <span><span class="accordion-step-label">Step 2</span> Create the 3D Model in HFSS</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="ant-s2-panel" role="region" aria-labelledby="ant-s2-btn">
+              <div class="accordion-panel-inner">
+                <p>Open HFSS and create a new project with <em>Drive Terminal Network</em> solution type. In the 3D Modeler:</p>
+                <ol>
+                  <li>Create the <strong>ground plane</strong>: a rectangle 80 × 80 mm in the XY plane at Z = 0</li>
+                  <li>Create the <strong>FR-4 substrate</strong>: a box 80 × 80 × 1.6 mm above the ground plane</li>
+                  <li>Create the <strong>patch</strong>: a rectangle W × L mm on the top surface of the substrate</li>
+                  <li>Create the <strong>feed line</strong>: a 50 Ω microstrip line (width ≈ 3 mm for FR-4 h=1.6 mm) centred on one edge of the patch</li>
+                </ol>
+                <p>Assign materials: ground plane → Perfect E (PEC); substrate → FR4_epoxy (εr = 4.4, tan δ = 0.02); patch → PEC; feed line → PEC.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="ant-s3-panel" id="ant-s3-btn">
+              <span><span class="accordion-step-label">Step 3</span> Define Boundaries and Excitations</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="ant-s3-panel" role="region" aria-labelledby="ant-s3-btn">
+              <div class="accordion-panel-inner">
+                <p>Select all outer faces of the substrate and air box. Assign a <strong>Radiation Boundary</strong> — this simulates an infinite free-space region and absorbs outgoing waves without reflection. The air box should extend at least λ/4 beyond the patch on all sides (at 2.4 GHz, λ = 125 mm, so extend at least 31 mm beyond the substrate).</p>
+                <p>At the end of the feed line, draw a small rectangle spanning from the top of the substrate to the bottom of the feed line. Assign a <strong>Lumped Port</strong> with R = 50 Ω. This models the coaxial connector that would feed the antenna in a real design. Set the integration line from ground to trace.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="ant-s4-panel" id="ant-s4-btn">
+              <span><span class="accordion-step-label">Step 4</span> Set Up the Frequency Sweep and Solve</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="ant-s4-panel" role="region" aria-labelledby="ant-s4-btn">
+              <div class="accordion-panel-inner">
+                <p>Right-click <em>Analysis</em> in the HFSS design tree and add a solution setup:</p>
+                <ul>
+                  <li><strong>Solution Frequency:</strong> 2.4 GHz (HFSS adapts the mesh at this frequency)</li>
+                  <li><strong>Maximum Passes:</strong> 20</li>
+                  <li><strong>Max Delta S:</strong> 0.01 (convergence criterion on S-parameters)</li>
+                </ul>
+                <p>Add a <strong>Fast Frequency Sweep</strong> from 1.5 GHz to 3.5 GHz with 201 points. This uses an Asymptotic Waveform Evaluation (AWE) method to compute the S-parameter across the band efficiently. Click <em>Analyze All</em> — solution time is typically 5–15 minutes.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="ant-s5-panel" id="ant-s5-btn">
+              <span><span class="accordion-step-label">Step 5</span> Plot Results and Tune the Antenna</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="ant-s5-panel" role="region" aria-labelledby="ant-s5-btn">
+              <div class="accordion-panel-inner">
+                <p>In the Results tree, create a <em>Rectangular Plot</em> of <code>dB(S(LumpPort1,LumpPort1))</code> (return loss S11 in dB) vs. frequency. A well-designed patch will show a dip below −10 dB (indicating &lt; 10% power reflected) at or near 2.4 GHz.</p>
+                <p>If the resonant frequency is off-target, use <em>Optimetrics → Parametric Analysis</em>: define variable <code>L_patch</code> and sweep from 27 to 32 mm. The return loss plot family shows how resonant frequency shifts with patch length. Select the value giving minimum S11 at exactly 2.4 GHz.</p>
+                <p>Also plot the 3D radiation pattern: <em>Results → Create Far Fields Report → 3D Polar Plot → Gain Total</em>. The patch should produce a broadside pattern (main lobe perpendicular to the patch surface) with gain ≈ 6–8 dBi.</p>
+                <div class="tip-box"><strong>Design Rule:</strong> Increasing patch length decreases resonant frequency (longer resonator, lower frequency). A 1 mm increase in L typically shifts f₀ down by ~40 MHz at 2.4 GHz on FR-4.</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Tutorial 2: Waveguide -->
+      <section class="content-section tutorial-item" id="tutorial-waveguide" aria-labelledby="wg-heading">
+        <h2 id="wg-heading">Tutorial 2 — Waveguide Simulation</h2>
+        <p>This tutorial simulates a WR-90 standard rectangular waveguide operating in the X-band (8–12 GHz). You will verify the TE₁₀ mode cut-off frequency, compute the S-parameters of a simple waveguide section, and extend the model to include a waveguide iris (bandpass filter element).</p>
+
+        <div class="accordion" role="list">
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="wg-s1-panel" id="wg-s1-btn">
+              <span><span class="accordion-step-label">Step 1</span> Create the Waveguide Geometry</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="wg-s1-panel" role="region" aria-labelledby="wg-s1-btn">
+              <div class="accordion-panel-inner">
+                <p>WR-90 dimensions: internal width a = 22.86 mm, height b = 10.16 mm. Create a <strong>box</strong> in HFSS: 22.86 × 10.16 × 100 mm (100 mm guide length). Assign the material to <em>vacuum</em> (air). Assign <em>Perfect E</em> to all six outer faces to simulate perfect metallic walls. The waveguide propagates the TE₁₀ mode, which has cut-off frequency:</p>
+                <pre><code>f_c(TE₁₀) = c / (2a) = 3e8 / (2 × 0.02286) ≈ 6.56 GHz</code></pre>
+                <p>All modes below 6.56 GHz are evanescent and will not propagate through the guide.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="wg-s2-panel" id="wg-s2-btn">
+              <span><span class="accordion-step-label">Step 2</span> Assign Wave Ports</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="wg-s2-panel" role="region" aria-labelledby="wg-s2-btn">
+              <div class="accordion-panel-inner">
+                <p>At both end faces (Z = 0 and Z = 100 mm), assign <strong>Wave Port</strong> excitations. Wave ports in HFSS automatically calculate the cross-sectional field distribution (modes) that can propagate at the solution frequency. For WR-90 in X-band, the dominant mode is TE₁₀.</p>
+                <p>In each wave port, set: Number of Modes = 1, De-embed distance = 0 mm (for full waveguide section), Renormalize All Modes = checked, Full Port Impedance = 50 Ω (for normalised S-parameters). Name Port 1 as <code>Port1</code> and Port 2 as <code>Port2</code>.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="wg-s3-panel" id="wg-s3-btn">
+              <span><span class="accordion-step-label">Step 3</span> Solve the Empty Waveguide Section</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="wg-s3-panel" role="region" aria-labelledby="wg-s3-btn">
+              <div class="accordion-panel-inner">
+                <p>Set up a <em>Driven Modal</em> solution at 10 GHz (centre of X-band) with a discrete frequency sweep from 7 to 12 GHz (51 points). Run the simulation. An empty waveguide section with PEC walls should yield:</p>
+                <ul>
+                  <li>S11 ≈ −60 dB or less (near perfect matching for no discontinuity)</li>
+                  <li>S21 ≈ 0 dB (all power transmitted, no loss with PEC walls)</li>
+                </ul>
+                <p>These results verify that the port setup and boundary conditions are correct. Also plot the E-field distribution on a cross-section — you should see the half-sinusoidal TE₁₀ pattern.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="wg-s4-panel" id="wg-s4-btn">
+              <span><span class="accordion-step-label">Step 4</span> Add a Waveguide Iris</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="wg-s4-panel" role="region" aria-labelledby="wg-s4-btn">
+              <div class="accordion-panel-inner">
+                <p>A waveguide iris is a thin metallic septum with a central opening, used to create resonant cavity filters. At the midpoint of the waveguide (Z = 50 mm), create a thin PEC sheet (1 mm thick) spanning the full cross-section. In the centre, leave a rectangular opening: width = 10 mm, height = 10.16 mm (full guide height — this is a symmetrical iris).</p>
+                <p>Re-solve. The iris introduces a series inductance that causes a dip in S21 at a frequency determined by the opening dimensions. The narrower the opening, the larger the inductance and the lower the frequency of the S21 minimum. Plot S11 and S21 and observe the filter response. This is the fundamental building block of waveguide bandpass filters.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="wg-s5-panel" id="wg-s5-btn">
+              <span><span class="accordion-step-label">Step 5</span> Design a Two-Iris Bandpass Filter</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="wg-s5-panel" role="region" aria-labelledby="wg-s5-btn">
+              <div class="accordion-panel-inner">
+                <p>Extend the waveguide to 200 mm. Place two irises at Z = 50 mm and Z = 150 mm, each with a 10 mm wide opening, creating a single resonant cavity 100 mm long between them. The cavity resonates at its fundamental frequency:</p>
+                <pre><code>f_res = c/(2L_eff) where L_eff ≈ 100 mm
+f_res ≈ 1.5 GHz × √(1 − (f_c/f)²)
+Approximately 9.3 GHz for WR-90</code></pre>
+                <p>Simulate and plot S21. You should see a bandpass response centred near 9 GHz with approximately 500 MHz 3 dB bandwidth. This is a 2-pole waveguide cavity filter — a building block of radar and satellite communication systems.</p>
+                <div class="info-box"><strong>Extension:</strong> Add a third iris to create a 2-cavity (3rd-order) filter. Observe how the filter skirts steepen and stopband rejection improves.</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Tips -->
+      <section class="content-section" id="tips" aria-labelledby="tips-heading">
+        <h2 id="tips-heading">Tips for Beginners</h2>
+        <ul>
+          <li><strong>Always check the adaptive mesh convergence.</strong> In the Profile tab after solving, verify that ΔS converged below your specified criterion. If it doesn't converge, increase maximum passes or refine the model manually.</li>
+          <li><strong>Use variables for all dimensions.</strong> Define all geometric dimensions as HFSS variables (Project Variables or Design Variables) so you can run parametric sweeps and optimisation without manual re-draws.</li>
+          <li><strong>Radiation box sizing matters.</strong> For antenna simulations, the radiation boundary must be at least λ/4 from all radiating surfaces. Too small a box causes reflections; too large increases solve time unnecessarily.</li>
+          <li><strong>Verify with the HFSS validation check.</strong> Before solving, run <em>HFSS → Validation Check</em>. This catches common setup errors like unassigned boundaries, overlapping objects, and missing ports.</li>
+        </ul>
+      </section>
+
+      <!-- Best Practices -->
+      <section class="content-section" id="best-practices" aria-labelledby="bp-heading">
+        <h2 id="bp-heading">Best Practices</h2>
+        <ul>
+          <li><strong>Mesh seeding:</strong> Use <em>Mesh Operations → Surface Approximation</em> on curved surfaces (antenna feed points, rounded connectors) to ensure the FEM mesh accurately represents the geometry at the operating wavelength.</li>
+          <li><strong>Port calibration:</strong> For accurate absolute S-parameter values, de-embed ports to the reference plane of the structure. Use <em>TRL calibration</em> in the Results when comparing with vector network analyser measurements.</li>
+          <li><strong>Material loss:</strong> Always include dielectric loss tangent (tan δ) and conductor surface roughness in final designs. Lossless simulations overestimate Q factors and underestimate insertion loss.</li>
+          <li><strong>Field overlap plots:</strong> Visualising E and H field distributions alongside S-parameters provides physical insight. High field regions indicate where the model is most sensitive to dimensional changes and where fabrication tolerances matter most.</li>
+        </ul>
+      </section>
+
+      <!-- Pitfalls -->
+      <section class="content-section" id="pitfalls" aria-labelledby="pitfalls-heading">
+        <h2 id="pitfalls-heading">Common Pitfalls</h2>
+        <ul>
+          <li><strong>Geometry overlaps:</strong> Overlapping objects in HFSS cause solver failures. Use <em>Modeler → Model → Check and Repair</em> to detect and fix intersecting volumes before solving.</li>
+          <li><strong>Incorrect port orientation:</strong> Lumped port integration lines must point in the direction of the electric field. Wrong orientation leads to incorrect impedance and phase in S-parameters.</li>
+          <li><strong>Using PEC for finite conductors:</strong> PEC (σ = ∞) does not model conductor losses. For accurate efficiency calculations in antenna simulations, assign finite conductivity (e.g., copper σ = 5.8 × 10⁷ S/m) instead.</li>
+          <li><strong>Ignoring higher-order modes at ports:</strong> At high frequencies, multiple modes can propagate. If you only simulate one mode at the port but the physical structure excites several, S-parameter results will be incomplete.</li>
+        </ul>
+      </section>
+
+      <!-- Exercises -->
+      <section class="content-section" id="exercises" aria-labelledby="exercises-heading">
+        <h2 id="exercises-heading">Suggested Exercises</h2>
+        <ol>
+          <li>Redesign the patch antenna for 5.8 GHz (upper Wi-Fi band) on Rogers RO4003 substrate (εr = 3.55, h = 0.813 mm) and optimise patch dimensions to achieve S11 &lt; −15 dB at the target frequency.</li>
+          <li>Add a ground plane with a slot (aperture-coupled feed) to the patch antenna and compare the bandwidth and impedance bandwidth to the direct feed version.</li>
+          <li>Simulate a dipole antenna at 1 GHz and compare the HFSS-computed gain (2.15 dBi) and radiation pattern to the analytical dipole formula.</li>
+          <li>Design a WR-90 waveguide H-plane T-junction (power divider) and verify that each output port receives half the input power (S21 = S31 ≈ −3 dB) at 10 GHz.</li>
+          <li>Use the HFSS <em>Optimizer</em> (gradient method) to automatically tune the patch length and width for simultaneous minimum S11 and maximum gain at 2.4 GHz.</li>
+        </ol>
+      </section>
+
+      <!-- Resources -->
+      <section class="content-section" id="resources" aria-labelledby="resources-heading">
+        <h2 id="resources-heading">Resources</h2>
+        <ul class="resource-list" role="list">
+          <li><a href="https://ansyshelp.ansys.com/account/secured?returnurl=/Views/Secured/corp/v241/en/hfss_ug/hfss_ug.html" target="_blank" rel="noopener noreferrer">ANSYS HFSS User's Guide</a></li>
+          <li><a href="https://innovationspace.ansys.com/courses/courses/intro-ansys-hfss/" target="_blank" rel="noopener noreferrer">ANSYS HFSS Innovation Course (free)</a></li>
+          <li><a href="https://forum.ansys.com/forums/forum/electronics/" target="_blank" rel="noopener noreferrer">ANSYS Electronics Community Forum</a></li>
+          <li><a href="https://www.ansys.com/training-center/course-catalog/electronics" target="_blank" rel="noopener noreferrer">ANSYS Electronics Training Catalogue</a></li>
+          <li><a href="https://www.ieee.org/publications/subscriptions/products/iel7/antennas.html" target="_blank" rel="noopener noreferrer">IEEE Transactions on Antennas &amp; Propagation</a></li>
+        </ul>
+      </section>
+
+    </article>
+  </div>
+</main>
+
+<!-- ── Footer ──────────────────────────────────────────────── -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><span>ANSYS</span> Tutorials</div>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="../index.html">Home</a>
+      <a href="getting-started.html">Getting Started</a>
+      <a href="mechanical.html">Mechanical</a>
+      <a href="fluent.html">Fluent</a>
+      <a href="workbench.html">Workbench</a>
+    </nav>
+    <p class="footer-copy">© <span id="footer-year"></span> ANSYS Tutorials. Educational use only.</p>
+  </div>
+</footer>
+
+<script>document.getElementById('footer-year').textContent = new Date().getFullYear();</script>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>
