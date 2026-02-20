@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ANSYS Mechanical tutorials — static structural analysis, modal analysis, meshing, boundary conditions, and post-processing for engineers." />
+  <meta property="og:title" content="ANSYS Mechanical Tutorials | ANSYS Tutorials" />
+  <meta property="og:type" content="website" />
+  <title>ANSYS Mechanical | ANSYS Tutorials</title>
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<!-- ── Navbar ─────────────────────────────────────────────── -->
+<header>
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="../index.html" class="nav-brand" aria-label="ANSYS Tutorials home">
+        <div class="nav-brand-logo" aria-hidden="true">AN</div>
+        <span class="nav-brand-name"><span>ANSYS</span> Tutorials</span>
+      </a>
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="getting-started.html">Getting Started</a></li>
+        <li><a href="mechanical.html">Mechanical</a></li>
+        <li><a href="fluent.html">Fluent</a></li>
+        <li><a href="hfss.html">HFSS</a></li>
+        <li><a href="workbench.html">Workbench</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch to dark mode" title="Toggle dark mode">🌙</button>
+        <button id="nav-hamburger" class="btn-hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- ── Page Hero ──────────────────────────────────────────── -->
+<div class="page-hero">
+  <div class="page-hero-content">
+    <p class="page-hero-breadcrumb"><a href="../index.html">Home</a> / Mechanical</p>
+    <h1>ANSYS Mechanical</h1>
+    <p class="page-hero-subtitle">Structural analysis, meshing, boundary conditions, and post-processing for FEA engineers.</p>
+  </div>
+</div>
+
+<!-- ── Main ───────────────────────────────────────────────── -->
+<main id="main-content">
+  <div class="content-layout">
+
+    <!-- ── TOC Sidebar ───────────────────────────────────── -->
+    <aside id="toc" class="toc-sidebar" aria-label="Page navigation">
+      <button id="toc-toggle" class="toc-toggle-btn" aria-expanded="true" aria-controls="toc-nav">
+        <span aria-hidden="true">📋</span>
+        <span class="toc-toggle-label">Hide Table of Contents</span>
+      </button>
+      <nav id="toc-nav" class="toc-nav" aria-label="Table of contents">
+        <p class="toc-title">On this page</p>
+        <ul class="toc-list" role="list">
+          <li><a href="#introduction">Introduction</a></li>
+          <li><a href="#what-youll-learn">What You'll Learn</a></li>
+          <li><a href="#tutorial-bracket">Tutorial 1: Bracket Analysis</a></li>
+          <li><a href="#tutorial-modal">Tutorial 2: Modal Analysis</a></li>
+          <li><a href="#tips">Tips for Beginners</a></li>
+          <li><a href="#best-practices">Best Practices</a></li>
+          <li><a href="#pitfalls">Common Pitfalls</a></li>
+          <li><a href="#exercises">Suggested Exercises</a></li>
+          <li><a href="#resources">Resources</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- ── Content ───────────────────────────────────────── -->
+    <article class="content-main">
+
+      <!-- Introduction -->
+      <section class="content-section" id="introduction" aria-labelledby="intro-heading">
+        <h2 id="intro-heading">Introduction</h2>
+        <p>ANSYS Mechanical is a finite element analysis (FEA) tool for simulating structural and thermal behaviour of components and assemblies. Engineers use it to predict deformation, stress, fatigue life, natural frequencies, and heat conduction — all before a single prototype is built.</p>
+        <p>This module covers the two most fundamental analysis types for mechanical engineers: <strong>Static Structural</strong> (how does the part deform and where is the stress highest under static load?) and <strong>Modal Analysis</strong> (what are the natural frequencies and mode shapes of the structure?).</p>
+        <div class="info-box">
+          <strong>Prerequisite:</strong> Complete the <a href="getting-started.html">Getting Started</a> module before proceeding. You should have ANSYS installed and understand basic Workbench navigation.
+        </div>
+      </section>
+
+      <!-- What You'll Learn -->
+      <section class="content-section" id="what-youll-learn" aria-labelledby="learn-heading">
+        <h2 id="learn-heading">What You'll Learn</h2>
+        <ul>
+          <li>How to import a complex 3D CAD model into ANSYS Mechanical</li>
+          <li>How to select appropriate element types (solid, shell, beam) for different geometries</li>
+          <li>How to control mesh density with local mesh controls and inflation layers</li>
+          <li>How to define joint, contact, and support boundary conditions</li>
+          <li>How to interpret von Mises stress, principal stresses, and safety factors</li>
+          <li>How to set up and run a modal analysis and extract mode shapes</li>
+          <li>How to perform a pre-stressed modal analysis (vibration under load)</li>
+          <li>How to use result probes and path plots for detailed investigation</li>
+        </ul>
+      </section>
+
+      <!-- Tutorial 1: Static Structural — Bracket -->
+      <section class="content-section tutorial-item" id="tutorial-bracket" aria-labelledby="bracket-heading">
+        <h2 id="bracket-heading">Tutorial 1 — Static Structural Analysis of a Bracket</h2>
+        <p>This tutorial analyses an L-shaped steel mounting bracket bolted to a rigid wall and loaded with a concentrated force at the free end. You will find the critical stress location and evaluate whether the design is safe using the von Mises yield criterion.</p>
+
+        <div class="accordion" role="list">
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="brk-s1-panel" id="brk-s1-btn">
+              <span><span class="accordion-step-label">Step 1</span> Create the Bracket Geometry</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="brk-s1-panel" role="region" aria-labelledby="brk-s1-btn">
+              <div class="accordion-panel-inner">
+                <p>Open ANSYS Workbench and create a new Static Structural system. Launch SpaceClaim (Geometry cell). Create the bracket by drawing the following sketch on the XZ plane:</p>
+                <ul>
+                  <li>Vertical leg: 150 mm tall × 30 mm wide × 8 mm thick</li>
+                  <li>Horizontal leg: 120 mm long × 30 mm wide × 8 mm thick (extending in +X direction)</li>
+                  <li>Fillet radius 10 mm at the inside corner of the L</li>
+                </ul>
+                <p>Add four M8 bolt holes (8.5 mm diameter) on the vertical leg, evenly spaced, centred 20 mm from the top and bottom edges. Extrude the profile to <strong>30 mm</strong> depth. Save and return to Workbench.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="brk-s2-panel" id="brk-s2-btn">
+              <span><span class="accordion-step-label">Step 2</span> Assign Material and Generate Mesh</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="brk-s2-panel" role="region" aria-labelledby="brk-s2-btn">
+              <div class="accordion-panel-inner">
+                <p>Open Engineering Data and confirm <strong>Structural Steel</strong> is active (σ_yield = 250 MPa). Launch Mechanical from the Model cell. In the Geometry branch, confirm the body is assigned Structural Steel.</p>
+                <p>In the Mesh branch:</p>
+                <ul>
+                  <li>Set global element size to <strong>4 mm</strong></li>
+                  <li>Add a Face Sizing of <strong>1.5 mm</strong> on the fillet surface — this is the high-stress region</li>
+                  <li>Add Inflation layers on the fillet: 3 layers, first layer 0.3 mm, growth rate 1.2</li>
+                  <li>Set Mesh Method to <em>Hex Dominant</em> for the bulk body</li>
+                </ul>
+                <p>Generate the mesh. Verify Element Quality average > 0.7 and maximum Skewness < 0.85.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="brk-s3-panel" id="brk-s3-btn">
+              <span><span class="accordion-step-label">Step 3</span> Apply Boundary Conditions</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="brk-s3-panel" role="region" aria-labelledby="brk-s3-btn">
+              <div class="accordion-panel-inner">
+                <p>Under the Static Structural branch, apply the following boundary conditions:</p>
+                <ul>
+                  <li><strong>Cylindrical Support</strong> on each bolt hole: set Radial = Fixed, Axial = Fixed, Tangential = Free (simulates bolt clamping without over-constraining)</li>
+                  <li><strong>Fixed Support</strong> on the back face of the vertical leg (representing the rigid wall interface)</li>
+                  <li><strong>Force</strong> on the bottom face of the horizontal leg: Magnitude = <strong>2,500 N</strong>, Direction = −Z (downward load)</li>
+                </ul>
+                <p>Verify that the model is fully constrained by checking the Reaction Forces after solving — they must balance the applied load exactly (Newton's third law).</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="brk-s4-panel" id="brk-s4-btn">
+              <span><span class="accordion-step-label">Step 4</span> Solve and Review Stress Results</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="brk-s4-panel" role="region" aria-labelledby="brk-s4-btn">
+              <div class="accordion-panel-inner">
+                <p>Insert the following result objects under Solution:</p>
+                <ul>
+                  <li>Total Deformation</li>
+                  <li>Equivalent (von Mises) Stress</li>
+                  <li>Maximum Principal Stress</li>
+                  <li>Safety Factor (with yield criterion and Design Limit = 1.0)</li>
+                </ul>
+                <p>Solve the model. The maximum von Mises stress will be at the fillet on the tensile side of the L-joint. Compare this to the yield stress of 250 MPa. The Safety Factor contour map will show the minimum safety factor location clearly — values below 1.0 indicate yielding.</p>
+                <div class="warning-box"><strong>Warning:</strong> If you see very high stress (> 5× the bulk stress) exactly at the bolt hole edges, this is a numerical singularity caused by the Fixed Constraint point. Interpret stress results at bolt holes carefully and consider using contact elements with bolt pretension for more accurate results.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="brk-s5-panel" id="brk-s5-btn">
+              <span><span class="accordion-step-label">Step 5</span> Path Plot and Report</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="brk-s5-panel" role="region" aria-labelledby="brk-s5-btn">
+              <div class="accordion-panel-inner">
+                <p>To quantify the stress distribution along the fillet, create a <em>Construction Geometry → Path</em>: draw a line from the inner edge of the fillet to 20 mm along the horizontal leg. Right-click Solution and insert <em>Stress → Normal Stress (Z-axis) on Path</em>. This gives you a cross-section stress distribution you can export and compare with beam-theory predictions.</p>
+                <p>Generate the ANSYS report (<em>Tools → Report Preview</em>) and note: total deformation max, von Mises max, and minimum safety factor. These are the three key numbers to include in any design validation document.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Tutorial 2: Modal Analysis -->
+      <section class="content-section tutorial-item" id="tutorial-modal" aria-labelledby="modal-heading">
+        <h2 id="modal-heading">Tutorial 2 — Modal Analysis of a Beam</h2>
+        <p>Modal analysis determines the natural frequencies and mode shapes of a structure. Understanding these is critical for avoiding resonance in machinery, turbines, and bridges. In this tutorial you will analyse a simply supported steel beam and compare FEA results with Euler-Bernoulli beam theory.</p>
+
+        <div class="accordion" role="list">
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="mod-s1-panel" id="mod-s1-btn">
+              <span><span class="accordion-step-label">Step 1</span> Create the Beam Geometry</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="mod-s1-panel" role="region" aria-labelledby="mod-s1-btn">
+              <div class="accordion-panel-inner">
+                <p>In SpaceClaim, create a rectangular solid beam: <strong>1000 mm long × 40 mm wide × 20 mm tall</strong>. This gives a solid rectangular cross-section with second moment of area I = bh³/12 = 40 × 20³ / 12 = 26,667 mm⁴. Return to Workbench and add a Modal analysis system linked to the same Geometry cell.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="mod-s2-panel" id="mod-s2-btn">
+              <span><span class="accordion-step-label">Step 2</span> Mesh the Beam</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="mod-s2-panel" role="region" aria-labelledby="mod-s2-btn">
+              <div class="accordion-panel-inner">
+                <p>In Mechanical, set element type to <em>Hex20</em> (20-node hexahedral) for best accuracy in bending problems. Use a global element size of <strong>10 mm</strong> along the length and <strong>5 mm</strong> on the cross-section. This gives approximately 10 × 8 × 4 = 320 elements through the cross-section depth — sufficient for capturing bending mode shapes accurately.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="mod-s3-panel" id="mod-s3-btn">
+              <span><span class="accordion-step-label">Step 3</span> Define Support Conditions</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="mod-s3-panel" role="region" aria-labelledby="mod-s3-btn">
+              <div class="accordion-panel-inner">
+                <p>For a simply supported beam, apply the following supports at both end faces:</p>
+                <ul>
+                  <li><strong>Left end:</strong> Displacement — X = Free, Y = 0, Z = 0 (pin support: prevents translation in Y and Z but allows axial and rotational movement)</li>
+                  <li><strong>Right end:</strong> Displacement — X = 0 (roller: prevents Z translation only, allowing the beam to elongate freely under thermal loads)</li>
+                </ul>
+                <p>This replicates classical simply-supported (SS) beam boundary conditions. No loads are needed for modal analysis — you are extracting the free-vibration modes.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="mod-s4-panel" id="mod-s4-btn">
+              <span><span class="accordion-step-label">Step 4</span> Configure Modal Analysis Settings</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="mod-s4-panel" role="region" aria-labelledby="mod-s4-btn">
+              <div class="accordion-panel-inner">
+                <p>In the Modal branch Details panel, set <strong>Max Modes to Find = 6</strong> and <strong>Frequency Range: Min = 0 Hz, Max = 5000 Hz</strong>. This will extract the six lowest natural frequencies. Set the solver to <em>Program Controlled</em> — ANSYS will use the Block Lanczos eigensolver automatically, which is optimal for this problem size.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="mod-s5-panel" id="mod-s5-btn">
+              <span><span class="accordion-step-label">Step 5</span> Solve, Visualise, and Verify</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="mod-s5-panel" role="region" aria-labelledby="mod-s5-btn">
+              <div class="accordion-panel-inner">
+                <p>Solve the modal analysis. In Solution, insert <em>Total Deformation</em> for all 6 modes. The first mode (Mode 1) should be the fundamental bending mode in the Y direction. Animate each mode shape using the <em>Animate</em> button on the toolbar.</p>
+                <p>Compare your FEA natural frequencies to the Euler-Bernoulli beam theory formula:</p>
+                <pre><code>f_n = (nπ/2L²) × √(EI/ρA)   [Hz]
+
+For Structural Steel: E = 200 GPa, ρ = 7850 kg/m³
+L = 1.0 m, A = 40×20 = 800 mm², I = 26,667 mm⁴
+
+f₁ (theory) ≈ 128 Hz</code></pre>
+                <p>Your FEA result should be within 2% of this value. If it differs more, refine the mesh (especially through the beam depth) and re-solve.</p>
+                <div class="tip-box"><strong>Insight:</strong> Mode 3 and Mode 4 may appear as bending in the Z direction (out-of-plane). The frequency ratio between in-plane and out-of-plane modes reflects the ratio of cross-sectional dimensions: (h/b)² = (20/40)² = 0.25, meaning out-of-plane frequencies are half the in-plane values for this rectangular section.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="mod-s6-panel" id="mod-s6-btn">
+              <span><span class="accordion-step-label">Step 6</span> Pre-Stressed Modal Analysis</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="mod-s6-panel" role="region" aria-labelledby="mod-s6-btn">
+              <div class="accordion-panel-inner">
+                <p>Link a Static Structural system to the Modal system by dragging the <em>Solution</em> cell of the Static Structural onto the <em>Setup</em> cell of the Modal system. Apply a 50 kN axial compressive force to one end of the beam in the Static Structural system. Re-solve both systems.</p>
+                <p>Observe how the natural frequencies decrease under compression (approaching zero at the Euler buckling load — a valuable sanity check). This pre-stressed modal analysis is used in turbine blade vibration studies, guitar string tuning, and bolted joint analysis.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Tips -->
+      <section class="content-section" id="tips" aria-labelledby="tips-heading">
+        <h2 id="tips-heading">Tips for Beginners</h2>
+        <ul>
+          <li><strong>Understand what your solver is doing.</strong> Static Structural solves [K]{u} = {F}; Modal solves ([K] − ω²[M]){φ} = 0. Knowing the governing equations helps you understand solver settings and error messages.</li>
+          <li><strong>Use Symmetry where possible.</strong> A symmetric bracket can use a ½ or ¼ model. Apply <em>Symmetry Region</em> constraints on the cut planes — this halves or quarters solve time.</li>
+          <li><strong>Probe specific points.</strong> Right-click a result plot and choose <em>Probe → Vertex</em> to get exact values at critical locations rather than relying on colour-map reading.</li>
+          <li><strong>Check reaction forces.</strong> Always insert <em>Force Reaction</em> under Solution to confirm the reactions balance your applied loads — if they don't, your BCs are wrong.</li>
+        </ul>
+      </section>
+
+      <!-- Best Practices -->
+      <section class="content-section" id="best-practices" aria-labelledby="bp-heading">
+        <h2 id="bp-heading">Best Practices</h2>
+        <ul>
+          <li><strong>Saint-Venant's principle:</strong> Stress distribution near point loads and constraint singularities is not representative. Evaluate stresses only in regions at least one characteristic length away from load application points.</li>
+          <li><strong>Contact formulation:</strong> For assemblies with contact, use <em>Frictional</em> contact with an appropriate friction coefficient rather than <em>Bonded</em> unless the parts are genuinely welded or glued.</li>
+          <li><strong>Convergence criteria:</strong> For nonlinear analyses, tighten force and displacement convergence tolerances below the default 5% — use 0.5% for production results.</li>
+          <li><strong>Element type selection:</strong> Shells (SHELL181) are efficient for thin-walled structures (t/L < 1/10). Solids (SOLID186) are needed for thick sections and 3D stress states.</li>
+        </ul>
+      </section>
+
+      <!-- Common Pitfalls -->
+      <section class="content-section" id="pitfalls" aria-labelledby="pitfalls-heading">
+        <h2 id="pitfalls-heading">Common Pitfalls</h2>
+        <ul>
+          <li><strong>Stress singularities at sharp re-entrant corners:</strong> FEA stress increases indefinitely as the mesh is refined at a 90° re-entrant corner. Add a fillet radius (even 0.5 mm) to relieve the singularity.</li>
+          <li><strong>Improper contact definition:</strong> If two bodies overlap in geometry and you use no contact, they will pass through each other. Always define contact pairs for touching surfaces in assemblies.</li>
+          <li><strong>Missing inertia relief:</strong> For free-flying structures (spacecraft, aircraft), apply Inertia Relief to remove rigid body modes from the static analysis without adding artificial supports.</li>
+          <li><strong>Ignoring geometric nonlinearity:</strong> For large deflections (> 10% of part size), enable <em>Large Deflection</em> in Analysis Settings. Linear analysis underestimates stiffness for cable-like or membrane-like structures.</li>
+        </ul>
+      </section>
+
+      <!-- Exercises -->
+      <section class="content-section" id="exercises" aria-labelledby="exercises-heading">
+        <h2 id="exercises-heading">Suggested Exercises</h2>
+        <ol>
+          <li>Redesign the bracket with a gusset plate at the fillet and compare the maximum von Mises stress to the original design. Target a 20% stress reduction.</li>
+          <li>Replace the solid bracket with a sheet metal version (2 mm thick shell elements) and compare the results. Note the differences in modelling approach.</li>
+          <li>Add pretension bolts in the bracket model using ANSYS Bolt Pretension loads and check how bolt preload changes the stress distribution.</li>
+          <li>Run a fatigue analysis on the bracket using the ANSYS Fatigue Tool (Goodman mean stress correction) with a cyclic load from 0 to 2,500 N. Find the fatigue life in cycles.</li>
+          <li>For the beam, change boundary conditions to cantilever (clamped one end, free other end) and compare the natural frequencies to Timoshenko beam theory.</li>
+        </ol>
+      </section>
+
+      <!-- Resources -->
+      <section class="content-section" id="resources" aria-labelledby="resources-heading">
+        <h2 id="resources-heading">Resources</h2>
+        <ul class="resource-list" role="list">
+          <li><a href="https://ansyshelp.ansys.com/account/secured?returnurl=/Views/Secured/corp/v241/en/ans_mec/mec_cover.html" target="_blank" rel="noopener noreferrer">ANSYS Mechanical User's Guide</a></li>
+          <li><a href="https://ansyshelp.ansys.com/account/secured?returnurl=/Views/Secured/corp/v241/en/ans_elem/Hlp_E_ElemTOC.html" target="_blank" rel="noopener noreferrer">ANSYS Element Reference Manual</a></li>
+          <li><a href="https://innovationspace.ansys.com/courses/courses/intro-ansys-mechanical/" target="_blank" rel="noopener noreferrer">ANSYS Mechanical Innovation Course (free)</a></li>
+          <li><a href="https://www.ansys.com/training-center/course-catalog/structures" target="_blank" rel="noopener noreferrer">ANSYS Structures Training Catalogue</a></li>
+          <li><a href="https://forum.ansys.com/forums/forum/structural/" target="_blank" rel="noopener noreferrer">ANSYS Structural Community Forum</a></li>
+        </ul>
+      </section>
+
+    </article>
+  </div>
+</main>
+
+<!-- ── Footer ──────────────────────────────────────────────── -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><span>ANSYS</span> Tutorials</div>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="../index.html">Home</a>
+      <a href="getting-started.html">Getting Started</a>
+      <a href="fluent.html">Fluent</a>
+      <a href="hfss.html">HFSS</a>
+      <a href="workbench.html">Workbench</a>
+    </nav>
+    <p class="footer-copy">© <span id="footer-year"></span> ANSYS Tutorials. Educational use only.</p>
+  </div>
+</footer>
+
+<script>document.getElementById('footer-year').textContent = new Date().getFullYear();</script>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

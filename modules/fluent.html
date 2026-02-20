@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ANSYS Fluent tutorials — CFD for laminar and turbulent flows, heat transfer, mesh import, turbulence models, and post-processing." />
+  <meta property="og:title" content="ANSYS Fluent Tutorials | ANSYS Tutorials" />
+  <meta property="og:type" content="website" />
+  <title>ANSYS Fluent | ANSYS Tutorials</title>
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<!-- ── Navbar ─────────────────────────────────────────────── -->
+<header>
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="../index.html" class="nav-brand" aria-label="ANSYS Tutorials home">
+        <div class="nav-brand-logo" aria-hidden="true">AN</div>
+        <span class="nav-brand-name"><span>ANSYS</span> Tutorials</span>
+      </a>
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="getting-started.html">Getting Started</a></li>
+        <li><a href="mechanical.html">Mechanical</a></li>
+        <li><a href="fluent.html">Fluent</a></li>
+        <li><a href="hfss.html">HFSS</a></li>
+        <li><a href="workbench.html">Workbench</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="btn-icon" aria-label="Switch to dark mode" title="Toggle dark mode">🌙</button>
+        <button id="nav-hamburger" class="btn-hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- ── Page Hero ──────────────────────────────────────────── -->
+<div class="page-hero">
+  <div class="page-hero-content">
+    <p class="page-hero-breadcrumb"><a href="../index.html">Home</a> / Fluent</p>
+    <h1>ANSYS Fluent</h1>
+    <p class="page-hero-subtitle">Computational Fluid Dynamics for laminar flow, turbulence, heat transfer, and multiphase systems.</p>
+  </div>
+</div>
+
+<!-- ── Main ───────────────────────────────────────────────── -->
+<main id="main-content">
+  <div class="content-layout">
+
+    <!-- ── TOC Sidebar ───────────────────────────────────── -->
+    <aside id="toc" class="toc-sidebar" aria-label="Page navigation">
+      <button id="toc-toggle" class="toc-toggle-btn" aria-expanded="true" aria-controls="toc-nav">
+        <span aria-hidden="true">📋</span>
+        <span class="toc-toggle-label">Hide Table of Contents</span>
+      </button>
+      <nav id="toc-nav" class="toc-nav" aria-label="Table of contents">
+        <p class="toc-title">On this page</p>
+        <ul class="toc-list" role="list">
+          <li><a href="#introduction">Introduction</a></li>
+          <li><a href="#what-youll-learn">What You'll Learn</a></li>
+          <li><a href="#tutorial-laminar">Tutorial 1: Laminar Pipe Flow</a></li>
+          <li><a href="#tutorial-turbulent">Tutorial 2: Turbulent Flat Plate</a></li>
+          <li><a href="#tips">Tips for Beginners</a></li>
+          <li><a href="#best-practices">Best Practices</a></li>
+          <li><a href="#pitfalls">Common Pitfalls</a></li>
+          <li><a href="#exercises">Suggested Exercises</a></li>
+          <li><a href="#resources">Resources</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- ── Content ───────────────────────────────────────── -->
+    <article class="content-main">
+
+      <!-- Introduction -->
+      <section class="content-section" id="introduction" aria-labelledby="intro-heading">
+        <h2 id="intro-heading">Introduction</h2>
+        <p>ANSYS Fluent is the industry-leading Computational Fluid Dynamics (CFD) solver. It solves the Navier-Stokes equations — the fundamental equations governing fluid motion — using the finite volume method on unstructured meshes. Engineers use Fluent to design cooling systems, predict aerodynamic drag, optimise combustion chambers, and analyse multiphase flows.</p>
+        <p>This module introduces CFD fundamentals through two canonical benchmarks: fully developed laminar pipe flow (Hagen-Poiseuille) and turbulent boundary layer flow over a flat plate. Both have well-established analytical solutions, making them ideal for learning and model validation.</p>
+        <div class="info-box">
+          <strong>CFD Workflow:</strong> Geometry → Meshing (ANSYS Meshing or Fluent Meshing) → Physics Setup → Solving → Post-Processing. Fluent handles the last three steps; the first two use dedicated tools within Workbench.
+        </div>
+      </section>
+
+      <!-- What You'll Learn -->
+      <section class="content-section" id="what-youll-learn" aria-labelledby="learn-heading">
+        <h2 id="learn-heading">What You'll Learn</h2>
+        <ul>
+          <li>How to create and import CFD-ready geometry with appropriate fluid domain</li>
+          <li>How to generate structured and unstructured CFD meshes with inflation layers</li>
+          <li>How to configure Fluent: solver type (pressure-based vs. density-based), time stepping</li>
+          <li>How to define velocity inlet, pressure outlet, wall, and symmetry boundary conditions</li>
+          <li>How to select and configure turbulence models (k-ε, k-ω SST, Spalart-Allmaras)</li>
+          <li>How to monitor residuals and judge convergence</li>
+          <li>How to extract velocity profiles, pressure drops, wall shear stress, and heat flux</li>
+          <li>How to use Fluent's built-in post-processor and export to CFD-Post for advanced visualisation</li>
+        </ul>
+      </section>
+
+      <!-- Tutorial 1: Laminar Pipe Flow -->
+      <section class="content-section tutorial-item" id="tutorial-laminar" aria-labelledby="laminar-heading">
+        <h2 id="laminar-heading">Tutorial 1 — Laminar Flow in a Pipe</h2>
+        <p>This tutorial models steady, incompressible, viscous flow through a circular pipe — the Hagen-Poiseuille flow. The exact analytical solution for velocity profile and pressure drop allows rigorous verification of your CFD setup.</p>
+
+        <div class="accordion" role="list">
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="lam-s1-panel" id="lam-s1-btn">
+              <span><span class="accordion-step-label">Step 1</span> Create the Fluid Domain Geometry</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="lam-s1-panel" role="region" aria-labelledby="lam-s1-btn">
+              <div class="accordion-panel-inner">
+                <p>Because the pipe is axisymmetric, model only a 2D axisymmetric cross-section (a rectangle). In SpaceClaim, create a <strong>500 mm long × 10 mm wide rectangle</strong> on the XY plane. The X-axis will be the centreline (axis of symmetry) and the top edge will represent the pipe wall.</p>
+                <p>In the Fluent Meshing setup, you will specify the bottom edge as <em>Axis</em>, the top edge as <em>Wall</em>, the left face as <em>Velocity Inlet</em>, and the right face as <em>Pressure Outlet</em>. The pipe radius R = 10 mm; the length L = 500 mm gives L/D = 25, sufficient for fully developed flow to establish.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="lam-s2-panel" id="lam-s2-btn">
+              <span><span class="accordion-step-label">Step 2</span> Generate the CFD Mesh</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="lam-s2-panel" role="region" aria-labelledby="lam-s2-btn">
+              <div class="accordion-panel-inner">
+                <p>Open ANSYS Meshing from the Workbench Mesh cell. Set the following:</p>
+                <ul>
+                  <li>Mapped Face Meshing on the rectangle to create a structured quadrilateral mesh</li>
+                  <li>Edge Sizing: 100 divisions along the length (5 mm per element)</li>
+                  <li>Edge Sizing: 20 divisions across the radius (0.5 mm per element)</li>
+                  <li>Inflation: 5 layers on the wall edge, first layer 0.1 mm, growth rate 1.2 — this ensures y⁺ &lt; 1 for the laminar wall region</li>
+                </ul>
+                <p>Generate the mesh. Total element count should be approximately 2,000. Export to Fluent.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="lam-s3-panel" id="lam-s3-btn">
+              <span><span class="accordion-step-label">Step 3</span> Configure Fluent Physics</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="lam-s3-panel" role="region" aria-labelledby="lam-s3-btn">
+              <div class="accordion-panel-inner">
+                <p>Open Fluent (double-click Setup cell). In the Task Page:</p>
+                <ul>
+                  <li><strong>General:</strong> Solver = Pressure-Based, Steady, Axisymmetric</li>
+                  <li><strong>Models:</strong> Viscous = Laminar (since Re = ρVD/μ = 1000×0.01×0.02/0.001 = 200, well below Re_crit = 2300)</li>
+                  <li><strong>Materials:</strong> Fluid = Water-Liquid (ρ = 998.2 kg/m³, μ = 0.001003 Pa·s)</li>
+                  <li><strong>Cell Zone Conditions:</strong> Assign the domain as fluid, material = water</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="lam-s4-panel" id="lam-s4-btn">
+              <span><span class="accordion-step-label">Step 4</span> Set Boundary Conditions and Solve</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="lam-s4-panel" role="region" aria-labelledby="lam-s4-btn">
+              <div class="accordion-panel-inner">
+                <p>Set the following boundary conditions:</p>
+                <ul>
+                  <li><strong>Velocity Inlet:</strong> Velocity magnitude = <strong>0.01 m/s</strong>, uniform (flat profile)</li>
+                  <li><strong>Pressure Outlet:</strong> Gauge Pressure = 0 Pa (atmospheric reference)</li>
+                  <li><strong>Wall:</strong> No-slip (default)</li>
+                  <li><strong>Axis:</strong> Axisymmetry (automatically applied)</li>
+                </ul>
+                <p>In Solution Methods, use <em>SIMPLE</em> pressure-velocity coupling and second-order upwind for momentum. Enable residual monitoring. Run <strong>200 iterations</strong>. Convergence is indicated when all residuals drop below 10⁻⁶.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="lam-s5-panel" id="lam-s5-btn">
+              <span><span class="accordion-step-label">Step 5</span> Post-Process and Verify</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="lam-s5-panel" role="region" aria-labelledby="lam-s5-btn">
+              <div class="accordion-panel-inner">
+                <p>Create an XY Plot of axial velocity vs. radial position at the outlet (x = 500 mm). The profile should be a perfect parabola. Compare to the Hagen-Poiseuille solution:</p>
+                <pre><code>u(r) = u_max × (1 − (r/R)²)
+u_max = 2 × u_avg = 2 × 0.01 = 0.02 m/s</code></pre>
+                <p>Also measure the pressure drop and compare to:</p>
+                <pre><code>ΔP = 128 μ L Q / (π D⁴)
+   = 128 × 0.001003 × 0.5 × (π×0.01²×0.01) / (π × 0.02⁴)
+   ≈ 0.81 Pa</code></pre>
+                <div class="tip-box"><strong>Validation:</strong> Your FEA velocity profile and pressure drop should agree with theory to within 1%. If there is a larger discrepancy, check that the inlet boundary was set to uniform velocity and not a profile, and that the domain is long enough for fully developed flow (L/D &gt; 20).</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Tutorial 2: Turbulent Flow Over Flat Plate -->
+      <section class="content-section tutorial-item" id="tutorial-turbulent" aria-labelledby="turb-heading">
+        <h2 id="turb-heading">Tutorial 2 — Turbulent Flow Over a Flat Plate</h2>
+        <p>This tutorial simulates an external turbulent boundary layer developing over a flat plate at Re_L = 5 × 10⁶. You will use the SST k-ω turbulence model, which is widely used in aerospace and automotive aerodynamics for its accuracy in adverse pressure gradient flows.</p>
+
+        <div class="accordion" role="list">
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="trb-s1-panel" id="trb-s1-btn">
+              <span><span class="accordion-step-label">Step 1</span> Build the Computational Domain</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="trb-s1-panel" role="region" aria-labelledby="trb-s1-btn">
+              <div class="accordion-panel-inner">
+                <p>Create a 2D rectangle representing the fluid domain: <strong>3 m long × 0.5 m tall</strong>. The plate starts at x = 0.5 m (to allow inlet turbulence to develop) and extends to x = 2.5 m (plate length L = 2 m). Define the bottom boundary from x = 0 to x = 0.5 m as a symmetry (slip-wall before the plate) and from x = 0.5 m to x = 3 m as a no-slip wall (the plate). Name boundaries: inlet (left), outlet (right), top (symmetry), plate (bottom wall).</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="trb-s2-panel" id="trb-s2-btn">
+              <span><span class="accordion-step-label">Step 2</span> Create the Turbulent Boundary Layer Mesh</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="trb-s2-panel" role="region" aria-labelledby="trb-s2-btn">
+              <div class="accordion-panel-inner">
+                <p>For turbulent wall-bounded flows, the first cell height near the wall must satisfy <strong>y⁺ ≈ 1</strong>. Estimate the first cell height:</p>
+                <pre><code>y₁ = y⁺ × ν / u_τ
+u_τ ≈ U∞ × √(C_f/2) ≈ 38.6 × √(0.00296) ≈ 2.1 m/s
+y₁ ≈ 1 × (1.5e-5) / 2.1 ≈ 7 μm</code></pre>
+                <p>Apply inflation layers on the plate: first layer = <strong>7 μm</strong>, growth rate = 1.2, 30 layers. Use a bias factor on the X-direction to cluster elements toward the plate leading edge (higher gradients). Global cell size in the freestream: 10 mm. Total elements: ~80,000.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="trb-s3-panel" id="trb-s3-btn">
+              <span><span class="accordion-step-label">Step 3</span> Configure Turbulence Model</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="trb-s3-panel" role="region" aria-labelledby="trb-s3-btn">
+              <div class="accordion-panel-inner">
+                <p>In Fluent, set <em>Viscous → k-omega (2 eqn) → SST</em>. SST (Shear Stress Transport) blends the robust near-wall behaviour of k-ω in the boundary layer with the freestream accuracy of k-ε in the outer region. Leave model constants at their default ANSYS-validated values.</p>
+                <p>For the <strong>Velocity Inlet</strong>, set: U∞ = 38.6 m/s, Turbulence Intensity = 1%, Turbulent Length Scale = 0.1 m (1% of domain height). These represent typical wind-tunnel conditions for aerodynamic testing.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="trb-s4-panel" id="trb-s4-btn">
+              <span><span class="accordion-step-label">Step 4</span> Solution Initialisation and Convergence</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="trb-s4-panel" role="region" aria-labelledby="trb-s4-btn">
+              <div class="accordion-panel-inner">
+                <p>Use <em>Hybrid Initialization</em> (Fluent's intelligent initial guess). Under Solution Controls, reduce under-relaxation factors to 0.3 for momentum and 0.5 for k and ω for the first 100 iterations, then restore to defaults (0.7 and 0.8). Run <strong>500 iterations</strong> total.</p>
+                <p>Create a Residual monitor and a Surface Monitor for drag force on the plate. Convergence is reached when: (a) all residuals are below 10⁻⁴, AND (b) the drag force monitor has stabilised (changes by &lt; 0.1% over 50 iterations).</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" role="listitem">
+            <button class="accordion-trigger" aria-expanded="false" aria-controls="trb-s5-panel" id="trb-s5-btn">
+              <span><span class="accordion-step-label">Step 5</span> Post-Processing and Verification</span>
+              <span class="accordion-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="accordion-panel" id="trb-s5-panel" role="region" aria-labelledby="trb-s5-btn">
+              <div class="accordion-panel-inner">
+                <p>Plot the local skin friction coefficient Cf vs. x/L and compare to the empirical correlation:</p>
+                <pre><code>C_f(x) = 0.0592 × Re_x^(−1/5)   (Turbulent, Prandtl formula)</code></pre>
+                <p>Also plot the boundary layer velocity profile in wall units (u⁺ vs. y⁺) at the midpoint of the plate (x = 1.5 m). Verify the log-law region (30 &lt; y⁺ &lt; 300) follows:</p>
+                <pre><code>u⁺ = (1/κ) × ln(y⁺) + B
+κ ≈ 0.41,  B ≈ 5.0</code></pre>
+                <div class="tip-box"><strong>Tip:</strong> If your log-law region does not match, the most common cause is first-cell y⁺ &gt; 5. Refine the first inflation layer height and re-run.</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Tips -->
+      <section class="content-section" id="tips" aria-labelledby="tips-heading">
+        <h2 id="tips-heading">Tips for Beginners</h2>
+        <ul>
+          <li><strong>Always check y⁺ before interpreting wall results.</strong> For low-Re turbulence models (SST, k-ω, SA) target y⁺ ≈ 1. For wall functions (high-Re k-ε) target y⁺ between 30–300.</li>
+          <li><strong>Monitor quantities of interest, not just residuals.</strong> Residuals measure equation imbalance, but a drag monitor that hasn't stabilised means the solution hasn't converged even if residuals look good.</li>
+          <li><strong>Use double precision for compressible flows.</strong> Start Fluent with the <code>-double</code> flag for high-Mach-number or acoustics simulations where numerical precision matters.</li>
+          <li><strong>Simplify the geometry to the essential flow features.</strong> Symmetric problems should use symmetry planes; external aerodynamics domains should extend 10–20 chord lengths upstream, downstream, and laterally.</li>
+        </ul>
+      </section>
+
+      <!-- Best Practices -->
+      <section class="content-section" id="best-practices" aria-labelledby="bp-heading">
+        <h2 id="bp-heading">Best Practices</h2>
+        <ul>
+          <li><strong>Grid Independence Study:</strong> Run on coarse, medium, and fine grids. Report the finest grid result that shows &lt; 2% change from the previous refinement level.</li>
+          <li><strong>Turbulence model selection:</strong> k-ω SST for external aerodynamics and separated flows; Realizable k-ε for fully attached internal flows; Reynolds Stress Model (RSM) for highly anisotropic turbulence (swirl, rotation).</li>
+          <li><strong>Pressure-velocity coupling:</strong> SIMPLE is robust for most steady problems. SIMPLEC or PISO for transient problems. Coupled solver for high-Mach compressible flows.</li>
+          <li><strong>Report every simulation setup fully.</strong> Document: mesh count, y⁺ range, turbulence model, solver settings, convergence criteria, and number of iterations. This allows reproducibility and peer review.</li>
+        </ul>
+      </section>
+
+      <!-- Pitfalls -->
+      <section class="content-section" id="pitfalls" aria-labelledby="pitfalls-heading">
+        <h2 id="pitfalls-heading">Common Pitfalls</h2>
+        <ul>
+          <li><strong>Backflow at outlets:</strong> If Fluent reports "backflow at pressure-outlet", extend the domain downstream or apply a <em>Outflow</em> boundary with a specified flow split. Unresolved backflow causes oscillating solutions.</li>
+          <li><strong>Non-physical negative turbulence quantities:</strong> Negative k or ω values indicate too-large time steps (transient) or poor initialisation. Use Hybrid Init and reduce under-relaxation factors.</li>
+          <li><strong>Wrong fluid properties:</strong> Using air properties for water (or vice versa) is a common error. Always verify density, viscosity, and thermal conductivity in the Materials panel against reference values.</li>
+          <li><strong>Treating CFD results as truth without validation:</strong> CFD is a modelling tool. Always compare at least one key result (pressure drop, drag, heat flux) against experiment, theory, or published benchmark data before reporting.</li>
+        </ul>
+      </section>
+
+      <!-- Exercises -->
+      <section class="content-section" id="exercises" aria-labelledby="exercises-heading">
+        <h2 id="exercises-heading">Suggested Exercises</h2>
+        <ol>
+          <li>Add a heat flux boundary condition to the pipe wall in Tutorial 1 (q″ = 1000 W/m²) and compute the bulk temperature rise. Compare to the analytical result: ΔT = q″ × π × D × L / (ṁ × Cp).</li>
+          <li>Change the pipe flow Reynolds number from 200 to 2000 (still laminar) and plot how the development length changes. Compare to the empirical correlation: L_dev ≈ 0.06 × Re × D.</li>
+          <li>Run the flat-plate case with three grid refinements and plot Cf vs. x/L for each. Assess grid independence and identify the minimum mesh that gives a grid-independent solution.</li>
+          <li>Repeat Tutorial 2 with a 5° angle of attack and measure the lift coefficient. Compare to thin airfoil theory: C_L ≈ 2π × α (radians).</li>
+          <li>Model 3D flow over a backward-facing step (step height H, Re_H = 1000) and measure the reattachment length. Compare to the classic Armaly et al. (1983) experimental data.</li>
+        </ol>
+      </section>
+
+      <!-- Resources -->
+      <section class="content-section" id="resources" aria-labelledby="resources-heading">
+        <h2 id="resources-heading">Resources</h2>
+        <ul class="resource-list" role="list">
+          <li><a href="https://ansyshelp.ansys.com/account/secured?returnurl=/Views/Secured/corp/v241/en/flu_ug/flu_ug.html" target="_blank" rel="noopener noreferrer">ANSYS Fluent User's Guide</a></li>
+          <li><a href="https://ansyshelp.ansys.com/account/secured?returnurl=/Views/Secured/corp/v241/en/flu_th/flu_th.html" target="_blank" rel="noopener noreferrer">ANSYS Fluent Theory Guide</a></li>
+          <li><a href="https://innovationspace.ansys.com/courses/courses/intro-ansys-fluent/" target="_blank" rel="noopener noreferrer">ANSYS Fluent Innovation Course (free)</a></li>
+          <li><a href="https://www.grc.nasa.gov/WWW/wind/valid/benchmark.html" target="_blank" rel="noopener noreferrer">NASA CFD Validation Benchmarks</a></li>
+          <li><a href="https://forum.ansys.com/forums/forum/fluids/" target="_blank" rel="noopener noreferrer">ANSYS Fluids Community Forum</a></li>
+        </ul>
+      </section>
+
+    </article>
+  </div>
+</main>
+
+<!-- ── Footer ──────────────────────────────────────────────── -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><span>ANSYS</span> Tutorials</div>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="../index.html">Home</a>
+      <a href="getting-started.html">Getting Started</a>
+      <a href="mechanical.html">Mechanical</a>
+      <a href="hfss.html">HFSS</a>
+      <a href="workbench.html">Workbench</a>
+    </nav>
+    <p class="footer-copy">© <span id="footer-year"></span> ANSYS Tutorials. Educational use only.</p>
+  </div>
+</footer>
+
+<script>document.getElementById('footer-year').textContent = new Date().getFullYear();</script>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>
